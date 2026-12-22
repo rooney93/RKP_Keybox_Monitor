@@ -47,7 +47,7 @@ A universal, ultra-lightweight root module with a 19-language WebUI and an autom
 
 ## 🚀 Installation
 
-1. Download **`RKP_Keybox_Monitor_v1.0.zip`** from the [Releases](https://github.com) page.
+1. Download **`RKP_Keybox_Monitor_v2.0.zip`** from the [Releases](https://github.com) page.
 2. Flash the `.zip` module in **KernelSU Next / KernelSU / APatch / Magisk**.
 3. **Reboot** your device.
 4. Open the **WebUI** from your root manager to inspect your active certificate and customize your notification schedule.
