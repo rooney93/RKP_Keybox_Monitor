@@ -14,7 +14,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Package RKP & Keybox Monitor v1.0.1
+      - name: Package RKP & Keybox Monitor v1.0.2
         run: |
           mkdir -p mod_build/webroot mod_build/META-INF/com/google/android
 
@@ -43,15 +43,15 @@ jobs:
           cat << 'EOF' > mod_build/module.prop
           id=rkp_keybox_monitor
           name=RKP & Keybox Monitor
-          version=v1.0.1
-          versionCode=101
+          version=v1.0.2
+          versionCode=102
           author=-=Rooney=-
           description=RKP & Keybox expiration monitor, vendor/type inspector, Google CRL checker, and standalone Android notification service for Play Integrity & Play Protect.
           EOF
 
           cat << 'EOF' > mod_build/customize.sh
           ui_print "****************************************"
-          ui_print "  RKP & Keybox Monitor v1.0.1"
+          ui_print "  RKP & Keybox Monitor v1.0.2"
           ui_print "  Created by -=Rooney=-"
           ui_print "****************************************"
           mkdir -p /data/adb/rkp_monitor
@@ -154,7 +154,6 @@ jobs:
               echo "certified" > "$STATE_DIR/playprotect"
             fi
 
-            PIF_PROP="/data/adb/modules/playintegrityfix/module.prop"
             TS_DIR="/data/adb/tricky_store"
             if [ -s "$KB" ] && [ -d "$TS_DIR" ]; then
               echo "ok" > "$STATE_DIR/strong"
@@ -194,10 +193,10 @@ jobs:
           cp -f rkp_monitor.html mod_build/webroot/index.html
 
           cd mod_build
-          zip -r9 ../RKP_Keybox_Monitor_v1.0.1.zip ./*
+          zip -r9 ../RKP_Keybox_Monitor_v1.0.2.zip ./*
 
       - name: Upload RKP & Keybox Monitor Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: RKP_Keybox_Monitor_v1.0.1
-          path: RKP_Keybox_Monitor_v1.0.1.zip
+          name: RKP_Keybox_Monitor_v1.0.2
+          path: RKP_Keybox_Monitor_v1.0.2.zip
