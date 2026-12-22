@@ -14,7 +14,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Package RKP & Keybox Monitor v1.0.6
+      - name: Package RKP & Keybox Monitor v1.0.7
         run: |
           mkdir -p mod_build/webroot mod_build/META-INF/com/google/android
 
@@ -43,15 +43,15 @@ jobs:
           cat << 'EOF' > mod_build/module.prop
           id=rkp_keybox_monitor
           name=RKP & Keybox Monitor
-          version=v1.0.6
-          versionCode=106
+          version=v1.0.7
+          versionCode=107
           author=-=Rooney=-
           description=RKP & Keybox expiration monitor, vendor/type inspector, Google CRL checker, and standalone Android notification service for Play Integrity & Play Protect.
           EOF
 
           cat << 'EOF' > mod_build/customize.sh
           ui_print "****************************************"
-          ui_print "  RKP & Keybox Monitor v1.0.6"
+          ui_print "  RKP & Keybox Monitor v1.0.7"
           ui_print "  Created by -=Rooney=-"
           ui_print "****************************************"
           mkdir -p /data/adb/rkp_monitor
@@ -124,10 +124,7 @@ jobs:
               [ -s "$P" ] && KB="$P" && break
             done
 
-            HAS_KB=0
-            [ -n "$KB" ] && HAS_KB=1
-
-            if [ "$HAS_KB" != "1" ]; then
+            if [ -z "$KB" ]; then
               notify_once "keybox" "missing" "RKP & Keybox Monitor" "Warning: Active keybox.xml not found!"
             else
               END_YEAR=$(grep -oE '202[0-9]' "$KB" | tail -n 1)
@@ -139,17 +136,31 @@ jobs:
               fi
             fi
 
-            HAS_PIF=0
-            if [ -d /data/adb/modules/playintegrityfix ] || [ -d /data/adb/modules/playintegrityfork ] || [ -f /data/adb/tricky_store/alwaysstrong ] || [ -f /data/adb/modules/tricky_store/keybox_fetch.sh ]; then
-              HAS_PIF=1
+            PLAY_XML="/data/data/com.android.vending/shared_prefs/finsky.xml"
+            CERT_STATE="unknown"
+            if [ -f "$PLAY_XML" ]; then
+              if grep -qiE 'device_cert_status.*false|UNCERTIFIED' "$PLAY_XML"; then
+                CERT_STATE="uncertified"
+              elif grep -qiE 'device_cert_status.*true|CERTIFIED' "$PLAY_XML"; then
+                CERT_STATE="certified"
+              fi
+            fi
+            if [ "$CERT_STATE" = "uncertified" ]; then
+              notify_once "playprotect" "uncertified" "Play Protect Alert" "Device is NOT certified in Google Play Protect!"
+            elif [ "$CERT_STATE" = "certified" ]; then
+              echo "certified" > "$STATE_DIR/playprotect"
             fi
 
+            HAS_PIF=0
+            if [ -d /data/adb/modules/playintegrityfix ] || [ -d /data/adb/modules/playintegrityfork ] || [ -f /data/adb/tricky_store/alwaysstrong ] || [ -f /data/adb/tricky_store/keybox_fetch.sh ] || [ -f /data/adb/modules/tricky_store/keybox_fetch.sh ]; then
+              HAS_PIF=1
+            fi
             HAS_TS=0
             if [ -d /data/adb/tricky_store ] || [ -d /data/adb/tee_simulator ] || [ -d /data/adb/modules/tee_simulator ]; then
               HAS_TS=1
             fi
 
-            if [ "$HAS_TS" = "1" ] && [ "$HAS_KB" = "1" ]; then
+            if [ "$HAS_TS" = "1" ] && [ -n "$KB" ]; then
               echo "ok" > "$STATE_DIR/strong"
             else
               notify_once "strong" "lost" "Strong Integrity Lost" "MEETS_STRONG_INTEGRITY requirements are missing!"
@@ -162,21 +173,14 @@ jobs:
               notify_once "device" "lost" "Device Integrity Alert" "MEETS_DEVICE_INTEGRITY status dropped!"
               notify_once "basic" "lost" "Basic Integrity Alert" "MEETS_BASIC_INTEGRITY status dropped!"
             fi
-
-            PLAY_XML="/data/data/com.android.vending/shared_prefs/finsky.xml"
-            if [ -f "$PLAY_XML" ] && grep -qi "UNCERTIFIED" "$PLAY_XML"; then
-              notify_once "playprotect" "uncertified" "Play Protect Alert" "Device is NOT certified in Google Play Protect!"
-            elif [ "$HAS_PIF" = "1" ]; then
-              echo "certified" > "$STATE_DIR/playprotect"
-            fi
           }
 
-          ELAPSED=0
           LAST_HOUR=""
+          ELAPSED=999999
           while true; do
             if [ -f "$CFG_DIR/trigger_test" ]; then
               rm -f "$CFG_DIR/trigger_test"
-              send_notif "rkp_test" "RKP & Keybox Monitor" "Test notification: System notifications are working!"
+              send_notif "rkp_test" "RKP & Keybox Monitor" "Test notification: system alerts are working properly!"
             fi
 
             [ -f "$CFG_FILE" ] && . "$CFG_FILE"
@@ -189,9 +193,9 @@ jobs:
                   LAST_HOUR="$CUR_H"
                 fi
               else
-                LIMIT=$(( ${INTERVAL_HOURS:-6} * 3600 ))
-                [ "$LIMIT" -lt 1800 ] && LIMIT=1800
-                if [ "$ELAPSED" -eq 0 ] || [ "$ELAPSED" -ge "$LIMIT" ]; then
+                NEED=$(( ${INTERVAL_HOURS:-6} * 3600 ))
+                [ "$NEED" -lt 1800 ] && NEED=1800
+                if [ "$ELAPSED" -ge "$NEED" ]; then
                   check_all
                   ELAPSED=0
                 fi
@@ -205,10 +209,10 @@ jobs:
           cp -f rkp_monitor.html mod_build/webroot/index.html
 
           cd mod_build
-          zip -r9 ../RKP_Keybox_Monitor_v1.0.6.zip ./*
+          zip -r9 ../RKP_Keybox_Monitor_v1.0.7.zip ./*
 
       - name: Upload RKP & Keybox Monitor Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: RKP_Keybox_Monitor_v1.0.6
-          path: RKP_Keybox_Monitor_v1.0.6.zip
+          name: RKP_Keybox_Monitor_v1.0.7
+          path: RKP_Keybox_Monitor_v1.0.7.zip
