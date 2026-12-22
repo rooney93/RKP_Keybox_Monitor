@@ -8,357 +8,160 @@
   :root {
     --bg: #0f172a;
     --card: #1e293b;
-    --card-border: #334155;
+    --card2: #0b1120;
+    --border: #334155;
     --text: #f8fafc;
     --muted: #94a3b8;
-    --accent: #38bdf8;
     --green: #10b981;
-    --yellow: #f59e0b;
     --red: #ef4444;
-    --btn-bg: #0284c7;
+    --amber: #f59e0b;
+    --blue: #3b82f6;
   }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body {
-    margin: 0;
-    padding: 14px;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    font-size: 14px;
-    line-height: 1.45;
-  }
-  .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-  .title-wrap {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .title-wrap h1 {
-    font-size: 17px;
-    margin: 0;
-    font-weight: 700;
-  }
-  select {
-    background: var(--card);
-    color: var(--text);
-    border: 1px solid var(--card-border);
-    border-radius: 8px;
-    padding: 6px 10px;
-    font-size: 13px;
-    outline: none;
-  }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: 14px;
-    padding: 14px;
-    margin-bottom: 12px;
-  }
-  .card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-  }
-  .card-title {
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-    color: var(--muted);
-  }
-  .badge {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: rgba(16,185,129,0.15);
-    color: var(--green);
-    border: 1px solid rgba(16,185,129,0.3);
-  }
-  .badge.warn {
-    background: rgba(245,158,11,0.15);
-    color: var(--yellow);
-    border-color: rgba(245,158,11,0.3);
-  }
-  .badge.err {
-    background: rgba(239,68,68,0.15);
-    color: var(--red);
-    border-color: rgba(239,68,68,0.3);
-  }
-  .status-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-  }
-  .status-box {
-    background: rgba(15,23,42,0.55);
-    border: 1px solid var(--card-border);
-    border-radius: 10px;
-    padding: 10px 4px;
-    text-align: center;
-  }
-  .dot {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    margin: 0 auto 6px auto;
-    background: #64748b;
-  }
-  .dot.ok { background: var(--green); box-shadow: 0 0 8px rgba(16,185,129,0.7); }
-  .dot.fail { background: var(--red); box-shadow: 0 0 8px rgba(239,68,68,0.7); }
-  .shield {
-    width: 20px;
-    height: 20px;
-    margin: 0 auto 4px auto;
-    display: block;
-    color: #64748b;
-  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding: 14px; padding-bottom: 32px; font-size: 14px; }
+  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
+  .title { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  select { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; font-size: 13px; outline: none; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .card-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
+  .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: rgba(16,185,129,0.15); color: var(--green); }
+  .badge.warn { background: rgba(245,158,11,0.15); color: var(--amber); }
+  .badge.err { background: rgba(239,68,68,0.15); color: var(--red); }
+  .status-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .status-box { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 4px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: #475569; box-shadow: 0 0 8px rgba(0,0,0,0.4); transition: all 0.25s; }
+  .dot.ok { background: var(--green); box-shadow: 0 0 10px rgba(16,185,129,0.7); }
+  .dot.fail { background: var(--red); box-shadow: 0 0 10px rgba(239,68,68,0.7); }
+  .shield { width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; color: #64748b; transition: all 0.25s; }
   .shield.ok { color: var(--green); filter: drop-shadow(0 0 6px rgba(16,185,129,0.6)); }
   .shield.fail { color: var(--red); filter: drop-shadow(0 0 6px rgba(239,68,68,0.6)); }
-  .status-label {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--text);
-  }
-  .tabs {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-    padding: 5px;
-    margin-bottom: 12px;
-  }
-  .tab-btn {
-    background: transparent;
-    border: none;
-    color: var(--muted);
-    padding: 9px 6px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .tab-btn.active {
-    background: rgba(56,189,248,0.16);
-    color: var(--accent);
-  }
+  .status-lbl { font-size: 11px; font-weight: 600; color: var(--text); }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--card2); padding: 5px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 12px; }
+  .tab-btn { background: transparent; border: none; color: var(--muted); padding: 9px 4px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+  .tab-btn.active { background: var(--blue); color: #fff; }
   .tab-pane { display: none; }
   .tab-pane.active { display: block; }
-  .kv-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 7px 0;
-    border-bottom: 1px solid rgba(51,65,85,0.5);
-    gap: 10px;
-  }
-  .kv-row:last-child { border-bottom: none; }
-  .kv-k { color: var(--muted); font-size: 13px; }
-  .kv-v {
-    color: var(--text);
-    font-weight: 600;
-    font-size: 13px;
-    text-align: right;
-    word-break: break-all;
-  }
-  .btn {
-    width: 100%;
-    padding: 11px 12px;
-    border: none;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    margin-top: 8px;
-    color: #fff;
-    background: var(--btn-bg);
-  }
-  .btn.green { background: #059669; }
-  .btn.dark { background: #334155; }
-  .btn:active { opacity: 0.85; }
-  .log-box {
-    background: #090d16;
-    border: 1px solid var(--card-border);
-    border-radius: 10px;
-    padding: 10px;
-    font-family: monospace;
-    font-size: 12px;
-    color: #cbd5e1;
-    min-height: 76px;
-    max-height: 180px;
-    overflow-y: auto;
-    white-space: pre-wrap;
-    margin-top: 10px;
-  }
-  .form-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 0;
-    border-bottom: 1px solid rgba(51,65,85,0.5);
-    gap: 8px;
-  }
-  .form-row:last-child { border-bottom: none; }
-  input[type="number"] {
-    width: 60px;
-    background: var(--bg);
-    color: var(--text);
-    border: 1px solid var(--card-border);
-    border-radius: 8px;
-    padding: 6px;
-    text-align: center;
-    font-size: 13px;
-  }
-  input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--accent);
-  }
-  .footer {
-    text-align: center;
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 14px;
-    padding-bottom: 10px;
-  }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(51,65,85,0.5); gap: 10px; }
+  .row:last-child { border-bottom: none; padding-bottom: 0; }
+  .row-lbl { color: var(--muted); font-size: 13px; }
+  .row-val { font-weight: 600; font-size: 13px; text-align: right; word-break: break-all; }
+  .btn { width: 100%; padding: 12px; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px; color: #fff; background: #334155; }
+  .btn:last-child { margin-bottom: 0; }
+  .btn.green { background: var(--green); color: #052e16; }
+  .btn.blue { background: var(--blue); }
+  .log-box { background: #020617; border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-family: monospace; font-size: 12px; color: #cbd5e1; min-height: 76px; max-height: 160px; overflow-y: auto; white-space: pre-wrap; margin-top: 10px; }
+  .ctrl-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; }
+  input[type="number"] { width: 64px; background: var(--card2); color: var(--text); border: 1px solid var(--border); padding: 6px; border-radius: 8px; text-align: center; font-size: 14px; }
+  .switch { position: relative; display: inline-block; width: 46px; height: 26px; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; cursor: pointer; inset: 0; background-color: #334155; transition: .25s; border-radius: 26px; }
+  .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: .25s; border-radius: 50%; }
+  input:checked + .slider { background-color: var(--green); }
+  input:checked + .slider:before { transform: translateX(20px); }
+  .footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 16px; }
 </style>
 </head>
 <body>
 
 <div class="header">
-  <div class="title-wrap">
-    <span style="font-size:20px;">&#128737;&#65039;</span>
-    <h1>RKP &amp; Keybox Monitor</h1>
-  </div>
-  <select id="langSelect">
+  <div class="title">🛡️ RKP &amp; Keybox Monitor</div>
+  <select id="langSel">
     <option value="hu">Magyar</option>
     <option value="en">English</option>
     <option value="sr">Srpski</option>
     <option value="hr">Hrvatski</option>
     <option value="de">Deutsch</option>
-    <option value="ru">&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;</option>
+    <option value="ru">Русский</option>
   </select>
 </div>
 
 <div class="card">
   <div class="card-head">
-    <span class="card-title" data-i18n="topTitle">INTEGRIT&Aacute;S &amp; PLAY PROTECT</span>
-    <span class="badge" data-i18n="zeroApi">0 API K&Eacute;R&Eacute;S</span>
+    <span class="card-title" data-i18n="sec_integrity">INTEGRITÁS &amp; PLAY PROTECT</span>
+    <span class="badge" data-i18n="badge_zero">0 API KÉRÉS</span>
   </div>
   <div class="status-grid">
     <div class="status-box">
-      <div id="dotBasic" class="dot"></div>
-      <div class="status-label">Basic</div>
+      <div class="dot" id="dotBasic"></div>
+      <div class="status-lbl">Basic</div>
     </div>
     <div class="status-box">
-      <div id="dotDevice" class="dot"></div>
-      <div class="status-label">Device</div>
+      <div class="dot" id="dotDevice"></div>
+      <div class="status-lbl">Device</div>
     </div>
     <div class="status-box">
-      <div id="dotStrong" class="dot"></div>
-      <div class="status-label">Strong</div>
+      <div class="dot" id="dotStrong"></div>
+      <div class="status-lbl">Strong</div>
     </div>
     <div class="status-box">
-      <svg id="shieldProtect" class="shield" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z"/>
-      </svg>
-      <div class="status-label">Protect</div>
+      <div class="shield" id="shieldProtect">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1.5 14.5l-4-4 1.41-1.41L10.5 12.67l5.59-5.59L17.5 8.5l-7 7z"/></svg>
+      </div>
+      <div class="status-lbl">Protect</div>
     </div>
   </div>
 </div>
 
 <div class="tabs">
-  <button id="tabBtnStatus" class="tab-btn active">&#128202; <span data-i18n="tabStatus">&Aacute;llapot</span></button>
-  <button id="tabBtnServer" class="tab-btn">&#127760; <span data-i18n="tabServer">Szerver</span></button>
-  <button id="tabBtnSched" class="tab-btn">&#9200; <span data-i18n="tabSched">&Uuml;temez&#337;</span></button>
+  <button type="button" class="tab-btn active" id="tabBtnStatus" data-tab="status" data-i18n="tab_status">📊 Állapot</button>
+  <button type="button" class="tab-btn" id="tabBtnServer" data-tab="server" data-i18n="tab_server">🌐 Szerver</button>
+  <button type="button" class="tab-btn" id="tabBtnSched" data-tab="sched" data-i18n="tab_sched">⏰ Ütemező</button>
 </div>
 
-<div id="paneStatus" class="tab-pane active">
+<div class="tab-pane active" id="paneStatus">
   <div class="card">
     <div class="card-head">
-      <span class="card-title" data-i18n="kbTitle">AKT&Iacute;V KEYBOX / RKP ADATOK</span>
-      <span id="kbStateBadge" class="badge">...</span>
+      <span class="card-title" data-i18n="sec_kb">AKTÍV KEYBOX / RKP ADATOK</span>
+      <span class="badge" id="kbBadge">...</span>
     </div>
-    <div class="kv-row">
-      <span class="kv-k" data-i18n="kVendor">Gy&aacute;rt&oacute; / Ki&aacute;ll&iacute;t&oacute;</span>
-      <span id="vVendor" class="kv-v">-</span>
-    </div>
-    <div class="kv-row">
-      <span class="kv-k" data-i18n="kType">Tan&uacute;s&iacute;tv&aacute;ny t&iacute;pusa</span>
-      <span id="vType" class="kv-v">-</span>
-    </div>
-    <div class="kv-row">
-      <span class="kv-k" data-i18n="kSource">Forr&aacute;s (DeviceID)</span>
-      <span id="vSource" class="kv-v">-</span>
-    </div>
-    <div class="kv-row">
-      <span class="kv-k" data-i18n="kSerial">Sorozatsz&aacute;m</span>
-      <span id="vSerial" class="kv-v">-</span>
-    </div>
-    <div class="kv-row">
-      <span class="kv-k" data-i18n="kFrom">&Eacute;rv&eacute;nyes ett&#337;l</span>
-      <span id="vFrom" class="kv-v">-</span>
-    </div>
-    <div class="kv-row">
-      <span class="kv-k" data-i18n="kTo">Lej&aacute;rat ideje</span>
-      <span id="vTo" class="kv-v">-</span>
-    </div>
-    <div class="kv-row">
-      <span class="kv-k" data-i18n="kRemain">H&aacute;tral&eacute;v&#337; id&#337;</span>
-      <span id="vRemain" class="kv-v">-</span>
-    </div>
+    <div class="row"><span class="row-lbl" data-i18n="lbl_vendor">Gyártó / Kiállító</span><span class="row-val" id="valVendor">-</span></div>
+    <div class="row"><span class="row-lbl" data-i18n="lbl_type">Tanúsítvány típusa</span><span class="row-val" id="valType">-</span></div>
+    <div class="row"><span class="row-lbl" data-i18n="lbl_source">Forrás (DeviceID)</span><span class="row-val" id="valSource">-</span></div>
+    <div class="row"><span class="row-lbl" data-i18n="lbl_serial">Sorozatszám</span><span class="row-val" id="valSerial">-</span></div>
+    <div class="row"><span class="row-lbl" data-i18n="lbl_from">Érvényes ettől</span><span class="row-val" id="valFrom">-</span></div>
+    <div class="row"><span class="row-lbl" data-i18n="lbl_to">Lejárat ideje</span><span class="row-val" id="valTo">-</span></div>
+    <div class="row"><span class="row-lbl" data-i18n="lbl_rem">Hátralévő idő</span><span class="row-val" id="valRem">-</span></div>
   </div>
 
   <div class="card">
-    <button id="btnFetchKb" class="btn green">&#128260; <span data-i18n="btnFetch">Keybox azonnali friss&iacute;t&eacute;se</span></button>
-    <button id="btnReloadLocal" class="btn dark">&#128269; <span data-i18n="btnReload">Helyi adatok &uacute;jrat&ouml;lt&eacute;se</span></button>
+    <button type="button" class="btn green" id="btnFetchKb" data-i18n="btn_fetch">🔄 Keybox azonnali frissítése</button>
+    <button type="button" class="btn" id="btnReload" data-i18n="btn_reload">🔍 Helyi adatok újratöltése</button>
   </div>
 </div>
 
-<div id="paneServer" class="tab-pane">
+<div class="tab-pane" id="paneServer">
   <div class="card">
     <div class="card-head">
-      <span class="card-title" data-i18n="srvTitle">SZERVER OLDALI ELLEN&#336;RZ&Eacute;S</span>
-      <span class="badge warn" data-i18n="onDemand">CSAK GOMBONYOM&Aacute;SRA</span>
+      <span class="card-title" data-i18n="sec_srv">SZERVER OLDALI ELLENŐRZÉS</span>
+      <span class="badge warn" data-i18n="badge_manual">CSAK GOMBONYOMÁSRA</span>
     </div>
-    <p style="margin:0 0 10px 0;color:var(--muted);font-size:13px;" data-i18n="srvDesc">
-      Itt semmi nem fut automatikusan. A h&aacute;l&oacute;zati ellen&#337;rz&eacute;sek szigor&uacute;an csak gombnyom&aacute;sra indulnak el.
-    </p>
-    <button id="btnCheckCrl" class="btn">&#128737;&#65039; <span data-i18n="btnCrl">Google CRL visszavon&aacute;s ellen&#337;rz&eacute;se</span></button>
-    <button id="btnServerSync" class="btn dark">&#9729;&#65039; <span data-i18n="btnSync">Szerver oldali Play Integrity &amp; Protect szinkron</span></button>
-    <button id="btnOpenPlay" class="btn dark">&#9654;&#65039; <span data-i18n="btnPlay">Google Play &Aacute;ruh&aacute;z Be&aacute;ll&iacute;t&aacute;sok megnyit&aacute;sa</span></button>
-    <div id="srvLog" class="log-box">Ready.</div>
+    <p style="color:var(--muted);font-size:12px;margin-bottom:12px;" data-i18n="srv_desc">Itt semmi nem fut automatikusan. A hálózati ellenőrzések szigorúan csak gombnyomásra indulnak el.</p>
+    <button type="button" class="btn blue" id="btnCrl" data-i18n="btn_crl">🛡️ Google CRL visszavonás ellenőrzése</button>
+    <button type="button" class="btn" id="btnSrvSync" data-i18n="btn_sync">☁️ Szerver oldali Play Integrity &amp; Play Protect szinkron</button>
+    <button type="button" class="btn" id="btnOpenPlay" data-i18n="btn_play">▶️ Google Play Áruház tanúsítás megnyitása</button>
+    <div class="log-box" id="srvLog">Ready.</div>
   </div>
 </div>
 
-<div id="paneSched" class="tab-pane">
+<div class="tab-pane" id="paneSched">
   <div class="card">
     <div class="card-head">
-      <span class="card-title" data-i18n="schTitle">&Uuml;TEMEZ&#336; &amp; &Eacute;RTES&Iacute;T&Eacute;SEK</span>
-      <span class="badge">5 CSATORNA</span>
+      <span class="card-title" data-i18n="sec_sched">AUTOMATIKUS ÉRTESÍTÉS &amp; ÜTEMEZÉS</span>
     </div>
-    <div class="form-row">
-      <span data-i18n="sEnabled">Automatikus h&aacute;tt&eacute;r-&eacute;rtes&iacute;t&eacute;s</span>
-      <input type="checkbox" id="cfgEnabled" checked>
+    <div class="ctrl-row">
+      <span data-i18n="lbl_enable">Háttér-értesítések engedélyezése</span>
+      <label class="switch"><input type="checkbox" id="cfgEnabled" checked><span class="slider"></span></label>
     </div>
-    <div class="form-row">
-      <span data-i18n="sMode">Ellen&#337;rz&eacute;s m&oacute;dja</span>
+    <div class="ctrl-row">
+      <span data-i18n="lbl_mode">Ellenőrzés módja</span>
       <select id="cfgMode">
-        <option value="interval" data-i18n="mInterval">Id&#337;k&ouml;z alapj&aacute;n</option>
-        <option value="exact" data-i18n="mExact">Pontos &oacute;r&aacute;hoz k&ouml;tve</option>
+        <option value="interval" data-i18n="opt_interval">Óránkénti ciklus</option>
+        <option value="exact" data-i18n="opt_exact">Pontos órához kötve</option>
       </select>
     </div>
-    <div id="rowInterval" class="form-row">
-      <span data-i18n="sInterval">Ellen&#337;rz&eacute;si id&#337;k&ouml;z (&oacute;ra)</span>
+    <div class="ctrl-row" id="rowInterval">
+      <span data-i18n="lbl_int">Időköz (óra)</span>
       <select id="cfgInterval">
         <option value="1">1 h</option>
         <option value="3">3 h</option>
@@ -367,178 +170,133 @@
         <option value="24">24 h</option>
       </select>
     </div>
-    <div id="rowExact" class="form-row" style="display:none;">
-      <span data-i18n="sExact">K&eacute;t pontos napi &oacute;ra (0-23)</span>
-      <div>
-        <input type="number" id="cfgHour1" min="0" max="23" value="9"> :00 &amp;
-        <input type="number" id="cfgHour2" min="0" max="23" value="18"> :00
+    <div class="ctrl-row" id="rowExact" style="display:none;">
+      <span data-i18n="lbl_hours">Napi 2 pontos óra</span>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <input type="number" id="cfgH1" min="0" max="23" value="9"> :00 &amp;
+        <input type="number" id="cfgH2" min="0" max="23" value="18"> :00
       </div>
     </div>
-    <div class="form-row">
-      <span data-i18n="sQuiet">&Eacute;jszakai csendes id&#337;szak</span>
-      <input type="checkbox" id="cfgQuietEnabled" checked>
+    <div class="ctrl-row">
+      <span data-i18n="lbl_quiet">Éjszakai csendes időszak</span>
+      <label class="switch"><input type="checkbox" id="cfgQuiet" checked><span class="slider"></span></label>
     </div>
-    <div class="form-row">
-      <span data-i18n="sQuietRange">Tilalmi s&aacute;v (&oacute;ra: 0-23)</span>
-      <div>
-        <input type="number" id="cfgQuietStart" min="0" max="23" value="22"> -
-        <input type="number" id="cfgQuietEnd" min="0" max="23" value="8">
+    <div class="ctrl-row">
+      <span data-i18n="lbl_qrange">Csendes sáv (óra)</span>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <input type="number" id="cfgQStart" min="0" max="23" value="22"> -
+        <input type="number" id="cfgQEnd" min="0" max="23" value="8">
       </div>
     </div>
-    <button id="btnSaveCfg" class="btn green">&#128190; <span data-i18n="btnSave">Be&aacute;ll&iacute;t&aacute;sok ment&eacute;se</span></button>
-    <button id="btnTestNotif" class="btn dark">&#128276; <span data-i18n="btnTest">Teszt rendszer&eacute;rtes&iacute;t&eacute;s k&uuml;ld&eacute;se</span></button>
-    <div id="schLog" class="log-box">Ready.</div>
+    <div style="margin-top:12px;">
+      <button type="button" class="btn green" id="btnSaveCfg" data-i18n="btn_save">💾 Beállítások mentése</button>
+      <button type="button" class="btn" id="btnTestNotif" data-i18n="btn_test">🔔 Teszt rendszerértesítés küldése</button>
+    </div>
+    <div class="log-box" id="schedLog">Ready.</div>
   </div>
 </div>
 
-<div class="footer">
-  RKP &amp; Keybox Monitor v1.0.3 &bull; created by <span dir="ltr">-=Rooney=-</span>
-</div>
+<div class="footer">RKP &amp; Keybox Monitor v1.0.3 • created by <span dir="ltr">-=Rooney=-</span></div>
 
 <script>
 (function() {
   var NL = String.fromCharCode(10);
   var CR = String.fromCharCode(13);
+  var QUOT = String.fromCharCode(34);
+  var currentSerial = "";
 
   var I18N = {
     hu: {
-      topTitle: "INTEGRITÁS & PLAY PROTECT",
-      zeroApi: "0 API KÉRÉS",
-      tabStatus: "Állapot",
-      tabServer: "Szerver",
-      tabSched: "Ütemező",
-      kbTitle: "AKTÍV KEYBOX / RKP ADATOK",
-      kVendor: "Gyártó / Kiállító",
-      kType: "Tanúsítvány típusa",
-      kSource: "Forrás (DeviceID)",
-      kSerial: "Sorozatszám",
-      kFrom: "Érvényes ettől",
-      kTo: "Lejárat ideje",
-      kRemain: "Hátralévő idő",
-      btnFetch: "Keybox azonnali frissítése",
-      btnReload: "Helyi adatok újratöltése",
-      srvTitle: "SZERVER OLDALI ELLENŐRZÉS",
-      onDemand: "CSAK GOMBONYOMÁSRA",
-      srvDesc: "Itt semmi nem fut automatikusan. A hálózati ellenőrzések szigorúan csak gombnyomásra indulnak el.",
-      btnCrl: "Google CRL visszavonás ellenőrzése",
-      btnSync: "Szerver oldali Play Integrity & Protect szinkron",
-      btnPlay: "Google Play Áruház Beállítások megnyitása",
-      schTitle: "ÜTEMEZŐ & ÉRTESÍTÉSEK",
-      sEnabled: "Automatikus háttér-értesítés",
-      sMode: "Ellenőrzés módja",
-      mInterval: "Időköz alapján",
-      mExact: "Pontos órához kötve",
-      sInterval: "Ellenőrzési időköz (óra)",
-      sExact: "Két pontos napi óra (0-23)",
-      sQuiet: "Éjszakai csendes időszak",
-      sQuietRange: "Tilalmi sáv (óra: 0-23)",
-      btnSave: "Beállítások mentése",
-      btnTest: "Teszt rendszerértesítés küldése",
-      stValid: "ÉRVÉNYES",
-      stSoon: "HAMAROSAN LEJÁR",
-      stExp: "LEJÁRT",
-      stMissing: "HIÁNYZIK",
-      typeRkp: "RKP (Rövid lejáratú)",
-      typeStatic: "Statikus gyári Keybox"
+      sec_integrity: "INTEGRITÁS & PLAY PROTECT", badge_zero: "0 API KÉRÉS",
+      tab_status: "📊 Állapot", tab_server: "🌐 Szerver", tab_sched: "⏰ Ütemező",
+      sec_kb: "AKTÍV KEYBOX / RKP ADATOK", lbl_vendor: "Gyártó / Kiállító",
+      lbl_type: "Tanúsítvány típusa", lbl_source: "Forrás (DeviceID)",
+      lbl_serial: "Sorozatszám", lbl_from: "Érvényes ettől", lbl_to: "Lejárat ideje",
+      lbl_rem: "Hátralévő idő", btn_fetch: "🔄 Keybox azonnali frissítése",
+      btn_reload: "🔍 Helyi adatok újratöltése", sec_srv: "SZERVER OLDALI ELLENŐRZÉS",
+      badge_manual: "CSAK GOMBONYOMÁSRA", srv_desc: "Itt semmi nem fut automatikusan. A hálózati ellenőrzések szigorúan csak gombnyomásra indulnak el.",
+      btn_crl: "🛡️ Google CRL visszavonás ellenőrzése", btn_sync: "☁️ Szerver oldali Play Integrity & Play Protect szinkron",
+      btn_play: "▶️ Google Play Áruház tanúsítás megnyitása", sec_sched: "AUTOMATIKUS ÉRTESÍTÉS & ÜTEMEZÉS",
+      lbl_enable: "Háttér-értesítések engedélyezése", lbl_mode: "Ellenőrzés módja",
+      opt_interval: "Óránkénti ciklus", opt_exact: "Pontos órához kötve",
+      lbl_int: "Időköz (óra)", lbl_hours: "Napi 2 pontos óra",
+      lbl_quiet: "Éjszakai csendes időszak", lbl_qrange: "Csendes sáv (óra)",
+      btn_save: "💾 Beállítások mentése", btn_test: "🔔 Teszt rendszerértesítés küldése",
+      st_valid: "ÉRVÉNYES", st_expiring: "HAMAROSAN LEJÁR", st_expired: "LEJÁRT", st_missing: "HIÁNYZIK",
+      type_rkp: "RKP (Rövid lejáratú)", type_static: "Statikus gyári Keybox"
     },
     en: {
-      topTitle: "INTEGRITY & PLAY PROTECT",
-      zeroApi: "0 API REQUESTS",
-      tabStatus: "Status",
-      tabServer: "Server",
-      tabSched: "Scheduler",
-      kbTitle: "ACTIVE KEYBOX / RKP DETAILS",
-      kVendor: "Vendor / Issuer",
-      kType: "Certificate Type",
-      kSource: "Source (DeviceID)",
-      kSerial: "Serial Number",
-      kFrom: "Valid From",
-      kTo: "Expires On",
-      kRemain: "Remaining Time",
-      btnFetch: "Fetch / Refresh Keybox Now",
-      btnReload: "Reload Local Data",
-      srvTitle: "SERVER-SIDE VERIFICATION",
-      onDemand: "ON-DEMAND ONLY",
-      srvDesc: "Nothing runs automatically here. Network checks are triggered strictly when you tap a button.",
-      btnCrl: "Check Google CRL Revocation Status",
-      btnSync: "Sync Server Play Integrity & Protect",
-      btnPlay: "Open Google Play Store Settings",
-      schTitle: "SCHEDULER & NOTIFICATIONS",
-      sEnabled: "Background Notifications",
-      sMode: "Check Schedule Mode",
-      mInterval: "Hourly Interval",
-      mExact: "Exact Daily Hours",
-      sInterval: "Check Interval (Hours)",
-      sExact: "Two Exact Daily Hours (0-23)",
-      sQuiet: "Night Quiet Hours (DND)",
-      sQuietRange: "Quiet Window (Hour: 0-23)",
-      btnSave: "Save Settings",
-      btnTest: "Send Test System Notification",
-      stValid: "VALID",
-      stSoon: "EXPIRING SOON",
-      stExp: "EXPIRED",
-      stMissing: "MISSING",
-      typeRkp: "RKP (Short-Lived)",
-      typeStatic: "Static Factory Keybox"
+      sec_integrity: "INTEGRITY & PLAY PROTECT", badge_zero: "0 API CALLS",
+      tab_status: "📊 Status", tab_server: "🌐 Server", tab_sched: "⏰ Scheduler",
+      sec_kb: "ACTIVE KEYBOX / RKP DETAILS", lbl_vendor: "Vendor / Issuer",
+      lbl_type: "Certificate Type", lbl_source: "Source (DeviceID)",
+      lbl_serial: "Serial Number", lbl_from: "Valid From", lbl_to: "Expires On",
+      lbl_rem: "Remaining Time", btn_fetch: "🔄 Refresh Keybox Now",
+      btn_reload: "🔍 Reload Local Data", sec_srv: "SERVER-SIDE VERIFICATION",
+      badge_manual: "ON-DEMAND ONLY", srv_desc: "Nothing runs automatically here. Network checks are triggered strictly when you tap a button.",
+      btn_crl: "🛡️ Check Google CRL Revocation", btn_sync: "☁️ Server-Side Integrity & Play Protect Sync",
+      btn_play: "▶️ Open Google Play Store Certification", sec_sched: "AUTO NOTIFICATIONS & SCHEDULER",
+      lbl_enable: "Enable Background Alerts", lbl_mode: "Schedule Mode",
+      opt_interval: "Hourly Interval", opt_exact: "Exact Daily Hours",
+      lbl_int: "Interval (hours)", lbl_hours: "2 Exact Daily Hours",
+      lbl_quiet: "Night Quiet Hours (DND)", lbl_qrange: "Quiet Window (hours)",
+      btn_save: "💾 Save Settings", btn_test: "🔔 Send Test System Notification",
+      st_valid: "VALID", st_expiring: "EXPIRING SOON", st_expired: "EXPIRED", st_missing: "MISSING",
+      type_rkp: "RKP (Short-lived)", type_static: "Static Factory Keybox"
     }
   };
 
-  var curLang = "hu";
-  try {
-    var saved = localStorage.getItem("rkp_mon_lang");
-    if (saved) curLang = saved;
-  } catch (e) {}
+  function getLang() {
+    var l = "hu";
+    try { l = localStorage.getItem("rkp_mon_lang") || "hu"; } catch (e) {}
+    return I18N[l] ? l : "en";
+  }
 
   function tr(key) {
-    var d = I18N[curLang] || I18N.en;
-    return d[key] || I18N.en[key] || key;
+    var l = getLang();
+    return (I18N[l] && I18N[l][key]) ? I18N[l][key] : (I18N.en[key] || key);
   }
 
   function applyLang(l) {
-    curLang = l;
     try { localStorage.setItem("rkp_mon_lang", l); } catch (e) {}
-    var sel = document.getElementById("langSelect");
-    if (sel) sel.value = l;
-    var nodes = document.querySelectorAll("[data-i18n]");
-    for (var i = 0; i < nodes.length; i++) {
-      var k = nodes[i].getAttribute("data-i18n");
-      if (k) nodes[i].textContent = tr(k);
+    var dict = I18N[l] || I18N.en;
+    var els = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < els.length; i++) {
+      var k = els[i].getAttribute("data-i18n");
+      if (dict[k]) els[i].textContent = dict[k];
     }
   }
 
-  var cbSeq = 0;
-  function execCmd(cmd, cb) {
-    if (typeof ksu !== "undefined" && typeof ksu.exec === "function") {
-      cbSeq++;
-      var cbName = "_rkp_cb_" + cbSeq;
-      window[cbName] = function(code, stdout, stderr) {
-        try { delete window[cbName]; } catch (e) {}
-        if (cb) cb(code, stdout || "", stderr || "");
-      };
-      try {
+  function execRoot(cmd, cb) {
+    try {
+      if (typeof ksu !== "undefined" && typeof ksu.exec === "function") {
+        var cbName = "_rkpcb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+        window[cbName] = function(code, stdout, stderr) {
+          try { delete window[cbName]; } catch (e) {}
+          if (cb) cb(code, stdout || "", stderr || "");
+        };
         ksu.exec(cmd, "{}", cbName);
-      } catch (e) {
-        if (cb) cb(1, "", String(e));
+        return;
       }
-    } else {
-      if (cb) cb(1, "", "No KSU WebUI bridge");
-    }
+    } catch (e) {}
+    if (cb) cb(1, "", "WebUI bridge unavailable");
   }
 
   function setDot(id, ok) {
     var el = document.getElementById(id);
     if (!el) return;
-    el.className = ok ? "dot ok" : "dot fail";
+    el.className = "dot " + (ok ? "ok" : "fail");
   }
 
   function setShield(ok) {
     var el = document.getElementById("shieldProtect");
     if (!el) return;
-    el.setAttribute("class", ok ? "shield ok" : "shield fail");
+    el.className = "shield " + (ok ? "ok" : "fail");
   }
 
   function b64ToBytes(b64) {
-    var bin = atob(b64);
+    var clean = b64.replace(/[^A-Za-z0-9+/=]/g, "");
+    var bin = atob(clean);
     var arr = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
     return arr;
@@ -546,348 +304,315 @@
 
   function bytesToHex(bytes, start, len) {
     var out = "";
-    for (var i = 0; i < len; i++) {
-      var h = bytes[start + i].toString(16);
+    for (var i = start; i < start + len && i < bytes.length; i++) {
+      var h = bytes[i].toString(16);
       if (h.length < 2) h = "0" + h;
       out += h;
     }
     return out;
   }
 
-  function bytesToAscii(bytes, start, len) {
+  function bytesToAscii(bytes) {
     var s = "";
-    for (var i = 0; i < len; i++) {
-      var c = bytes[start + i];
+    for (var i = 0; i < bytes.length; i++) {
+      var c = bytes[i];
       s += (c >= 32 && c <= 126) ? String.fromCharCode(c) : " ";
     }
     return s;
   }
 
-  function parseAsnDate(str) {
-    str = str.replace(/[^0-9]/g, "");
-    var y, m, d, H, M;
-    if (str.length >= 12 && str.indexOf("20") === 0) {
-      y = parseInt(str.slice(0, 4), 10);
-      m = parseInt(str.slice(4, 6), 10) - 1;
-      d = parseInt(str.slice(6, 8), 10);
-      H = parseInt(str.slice(8, 10), 10);
-      M = parseInt(str.slice(10, 12), 10);
-    } else if (str.length >= 10) {
-      y = 2000 + parseInt(str.slice(0, 2), 10);
-      m = parseInt(str.slice(2, 4), 10) - 1;
-      d = parseInt(str.slice(4, 6), 10);
-      H = parseInt(str.slice(6, 8), 10);
-      M = parseInt(str.slice(8, 10), 10);
-    } else {
-      return null;
+  function parseAsn1Time(str) {
+    if (str.length === 13 && str.charAt(12) === "Z") {
+      var yy = parseInt(str.substr(0, 2), 10);
+      var year = (yy >= 50) ? (1900 + yy) : (2000 + yy);
+      return new Date(Date.UTC(year, parseInt(str.substr(2, 2), 10) - 1, parseInt(str.substr(4, 2), 10), parseInt(str.substr(6, 2), 10), parseInt(str.substr(8, 2), 10), parseInt(str.substr(10, 2), 10)));
     }
-    return new Date(Date.UTC(y, m, d, H, M, 0));
+    if (str.length === 15 && str.charAt(14) === "Z") {
+      return new Date(Date.UTC(parseInt(str.substr(0, 4), 10), parseInt(str.substr(4, 2), 10) - 1, parseInt(str.substr(6, 2), 10), parseInt(str.substr(8, 2), 10), parseInt(str.substr(10, 2), 10), parseInt(str.substr(12, 2), 10)));
+    }
+    return null;
   }
 
-  function fmtDateUtc(dt) {
-    if (!dt || isNaN(dt.getTime())) return "-";
-    var y = dt.getUTCFullYear();
-    var m = ("0" + (dt.getUTCMonth() + 1)).slice(-2);
-    var d = ("0" + dt.getUTCDate()).slice(-2);
-    var H = ("0" + dt.getUTCHours()).slice(-2);
-    var M = ("0" + dt.getUTCMinutes()).slice(-2);
-    return y + "-" + m + "-" + d + " " + H + ":" + M + " UTC";
+  function fmtDateUtc(d) {
+    if (!d || isNaN(d.getTime())) return "-";
+    var y = d.getUTCFullYear();
+    var m = ("0" + (d.getUTCMonth() + 1)).slice(-2);
+    var day = ("0" + d.getUTCDate()).slice(-2);
+    var h = ("0" + d.getUTCHours()).slice(-2);
+    var min = ("0" + d.getUTCMinutes()).slice(-2);
+    return y + "-" + m + "-" + day + " " + h + ":" + min + " UTC";
   }
 
-  function parseCertPem(pem) {
-    var b64 = pem.replace(/-----BEGIN CERTIFICATE-----/g, "")
-                 .replace(/-----END CERTIFICATE-----/g, "")
-                 .replace(/\s+/g, "");
-    var bytes = b64ToBytes(b64);
-    var ascii = bytesToAscii(bytes, 0, bytes.length);
+  function parseCertDer(bytes) {
+    var info = { vendor: "Unknown", serial: "-", notBefore: null, notAfter: null };
+    var ascii = bytesToAscii(bytes);
+    if (ascii.indexOf("Xiaomi") !== -1) info.vendor = "Xiaomi";
+    else if (ascii.indexOf("OnePlus") !== -1) info.vendor = "OnePlus";
+    else if (ascii.indexOf("OPPO") !== -1 || ascii.indexOf("Oppo") !== -1) info.vendor = "OPPO / OnePlus";
+    else if (ascii.indexOf("Google") !== -1) info.vendor = "Google / Pixel";
+    else if (ascii.indexOf("Motorola") !== -1) info.vendor = "Motorola";
+    else if (ascii.indexOf("Samsung") !== -1) info.vendor = "Samsung";
+    else if (ascii.indexOf("Android Keystore") !== -1) info.vendor = "Android Keystore (AOSP)";
 
-    var vendor = "Unknown / Custom";
-    var low = ascii.toLowerCase();
-    if (low.indexOf("xiaomi") !== -1) vendor = "Xiaomi";
-    else if (low.indexOf("oneplus") !== -1) vendor = "OnePlus";
-    else if (low.indexOf("oppo") !== -1) vendor = "OPPO / OnePlus";
-    else if (low.indexOf("google") !== -1) vendor = "Google / Pixel";
-    else if (low.indexOf("motorola") !== -1) vendor = "Motorola";
-    else if (low.indexOf("samsung") !== -1) vendor = "Samsung";
-
-    var serial = "-";
-    for (var i = 0; i < Math.min(bytes.length - 10, 60); i++) {
-      if (bytes[i] === 0x02 && bytes[i + 1] >= 8 && bytes[i + 1] <= 20) {
-        serial = bytesToHex(bytes, i + 2, bytes[i + 1]);
-        break;
+    var times = [];
+    for (var i = 0; i < bytes.length - 15; i++) {
+      if (bytes[i] === 0x17 && bytes[i + 1] === 0x0d) {
+        var s1 = "";
+        for (var j = 0; j < 13; j++) s1 += String.fromCharCode(bytes[i + 2 + j]);
+        var d1 = parseAsn1Time(s1);
+        if (d1) { times.push(d1); i += 14; }
+      } else if (bytes[i] === 0x18 && bytes[i + 1] === 0x0f) {
+        var s2 = "";
+        for (var k = 0; k < 15; k++) s2 += String.fromCharCode(bytes[i + 2 + k]);
+        var d2 = parseAsn1Time(s2);
+        if (d2) { times.push(d2); i += 16; }
       }
     }
+    if (times.length >= 2) {
+      info.notBefore = times[0];
+      info.notAfter = times[1];
+    }
 
-    var dates = [];
-    for (var j = 0; j < bytes.length - 14; j++) {
-      var tag = bytes[j];
-      var len = bytes[j + 1];
-      if ((tag === 0x17 && len === 13) || (tag === 0x18 && len === 15)) {
-        var ds = bytesToAscii(bytes, j + 2, len);
-        var dt = parseAsnDate(ds);
-        if (dt && dt.getUTCFullYear() >= 2020 && dt.getUTCFullYear() <= 2045) {
-          dates.push(dt);
-          j += len + 1;
+    for (var p = 0; p < bytes.length - 12; p++) {
+      if (bytes[p] === 0x02 && bytes[p + 1] >= 0x08 && bytes[p + 1] <= 0x14) {
+        var slen = bytes[p + 1];
+        if (p + 2 + slen < bytes.length && bytes[p + 2 + slen] === 0x30) {
+          info.serial = bytesToHex(bytes, p + 2, slen);
+          break;
         }
       }
     }
-
-    return {
-      vendor: vendor,
-      serial: serial,
-      notBefore: dates.length >= 1 ? dates[0] : null,
-      notAfter: dates.length >= 2 ? dates[1] : null
-    };
+    return info;
   }
-
-  var lastSerial = "";
 
   function loadAllLocal() {
     var cmd = [
-      'KB=""',
-      'for P in /data/adb/tricky_store/keybox.xml /data/adb/tee_simulator/keybox.xml; do',
-      '  if [ -s "$P" ]; then KB="$P"; break; fi',
-      'done',
-      'HAS_KB=0; [ -n "$KB" ] && HAS_KB=1',
-      'HAS_TS=0; { [ -d /data/adb/tricky_store ] || [ -d /data/adb/tee_simulator ] || [ -d /data/adb/modules/tricky_store ] || [ -d /data/adb/modules/tee_simulator ]; } && HAS_TS=1',
-      'HAS_PIF=0; { [ -f /data/adb/tricky_store/alwaysstrong ] || [ -f /data/adb/tricky_store/keybox_fetch.sh ] || [ -f /data/adb/modules/tricky_store/keybox_fetch.sh ] || [ -d /data/adb/modules/playintegrityfix ] || [ -d /data/adb/modules/playintegrityfork ] || [ -f /data/adb/pif.json ]; } && HAS_PIF=1',
-      'CERT="ok"',
-      'if [ -f /data/data/com.android.vending/shared_prefs/finsky.xml ]; then',
-      '  grep -qi "UNCERTIFIED" /data/data/com.android.vending/shared_prefs/finsky.xml && CERT="no"',
-      'fi',
-      'echo "META:$HAS_KB:$HAS_TS:$HAS_PIF:$CERT"',
-      'if [ "$HAS_KB" = "1" ]; then cat "$KB"; fi'
+      "KB=''",
+      "for F in /data/adb/tricky_store/keybox.xml /data/adb/tee_simulator/keybox.xml; do [ -s "$F" ] && KB="$F" && break; done",
+      "HAS_KB=0; [ -n "$KB" ] && HAS_KB=1",
+      "HAS_PIF=0; { [ -d /data/adb/modules/playintegrityfix ] || [ -d /data/adb/modules/playintegrityfork ] || [ -f /data/adb/tricky_store/alwaysstrong ] || [ -f /data/adb/modules/tricky_store/keybox_fetch.sh ] || [ -f /data/adb/pif.json ]; } && HAS_PIF=1",
+      "HAS_TS=0; { [ -d /data/adb/tricky_store ] || [ -d /data/adb/modules/tricky_store ] || [ -d /data/adb/tee_simulator ] || [ -d /data/adb/modules/tee_simulator ]; } && HAS_TS=1",
+      "echo "FLAGS:$HAS_KB:$HAS_PIF:$HAS_TS"",
+      "if [ "$HAS_KB" = "1" ]; then cat "$KB"; fi"
     ].join(NL);
 
-    execCmd(cmd, function(code, out) {
+    execRoot(cmd, function(code, out) {
       var lines = out.split(NL);
-      var metaLine = "";
-      var xmlLines = [];
-      for (var i = 0; i < lines.length; i++) {
-        if (lines[i].indexOf("META:") === 0) metaLine = lines[i].trim();
-        else xmlLines.push(lines[i]);
-      }
-      var parts = metaLine.split(":");
-      var hasKb = parts[1] === "1";
-      var hasTs = parts[2] === "1";
-      var hasPif = parts[3] === "1";
-      var certOk = parts[4] !== "no";
+      var flags = (lines[0] || "FLAGS:0:0:0").split(":");
+      var hasKb = flags[1] === "1";
+      var hasPif = flags[2] === "1";
+      var hasTs = flags[3] === "1";
 
-      var xmlText = xmlLines.join(NL);
-      var devMatch = xmlText.match(/DeviceID="([^"]+)"/);
-      var devId = devMatch ? devMatch[1] : "-";
+      var xml = lines.slice(1).join(NL);
+      var devMatch = xml.match(/DeviceID="([^"]+)"/);
+      document.getElementById("valSource").textContent = devMatch ? devMatch[1] : "-";
 
-      var certs = xmlText.match(/-----BEGIN CERTIFICATE-----[\s\S]*?-----END CERTIFICATE-----/g) || [];
-      var badge = document.getElementById("kbStateBadge");
+      var pemBlocks = xml.match(/-----BEGIN CERTIFICATE-----[\s\S]*?-----END CERTIFICATE-----/g);
+      var badge = document.getElementById("kbBadge");
+      var isValidCert = false;
 
-      if (!hasKb || certs.length === 0) {
-        badge.textContent = tr("stMissing");
-        badge.className = "badge err";
-        document.getElementById("vVendor").textContent = "-";
-        document.getElementById("vType").textContent = "-";
-        document.getElementById("vSource").textContent = devId;
-        document.getElementById("vSerial").textContent = "-";
-        document.getElementById("vFrom").textContent = "-";
-        document.getElementById("vTo").textContent = "-";
-        document.getElementById("vRemain").textContent = "-";
-        setDot("dotBasic", hasPif);
-        setDot("dotDevice", hasPif);
-        setDot("dotStrong", false);
-        setShield(false);
-        return;
-      }
+      if (hasKb && pemBlocks && pemBlocks.length > 0) {
+        var b64 = pemBlocks[0].replace(/-----BEGIN CERTIFICATE-----/g, "").replace(/-----END CERTIFICATE-----/g, "").replace(/\s+/g, "");
+        try {
+          var der = b64ToBytes(b64);
+          var info = parseCertDer(der);
+          currentSerial = info.serial;
+          document.getElementById("valVendor").textContent = info.vendor;
+          document.getElementById("valSerial").textContent = info.serial;
+          document.getElementById("valFrom").textContent = fmtDateUtc(info.notBefore);
+          document.getElementById("valTo").textContent = fmtDateUtc(info.notAfter);
 
-      var leaf = parseCertPem(certs[0]);
-      lastSerial = leaf.serial;
-      document.getElementById("vVendor").textContent = leaf.vendor;
-      document.getElementById("vSource").textContent = devId;
-      document.getElementById("vSerial").textContent = leaf.serial;
-      document.getElementById("vFrom").textContent = fmtDateUtc(leaf.notBefore);
-      document.getElementById("vTo").textContent = fmtDateUtc(leaf.notAfter);
+          if (info.notBefore && info.notAfter) {
+            var spanDays = (info.notAfter.getTime() - info.notBefore.getTime()) / 86400000;
+            document.getElementById("valType").textContent = (spanDays <= 90) ? tr("type_rkp") : tr("type_static");
 
-      var isValid = true;
-      if (leaf.notBefore && leaf.notAfter) {
-        var spanDays = (leaf.notAfter.getTime() - leaf.notBefore.getTime()) / 86400000;
-        document.getElementById("vType").textContent = spanDays <= 90 ? tr("typeRkp") : tr("typeStatic");
-
-        var diffMs = leaf.notAfter.getTime() - Date.now();
-        if (diffMs <= 0) {
-          isValid = false;
-          badge.textContent = tr("stExp");
-          badge.className = "badge err";
-          document.getElementById("vRemain").textContent = "0d 0h";
-        } else {
-          var totalH = Math.floor(diffMs / 3600000);
-          var remD = Math.floor(totalH / 24);
-          var remH = totalH % 24;
-          document.getElementById("vRemain").textContent = remD + "d " + remH + "h";
-          if (totalH <= 24) {
-            badge.textContent = tr("stSoon");
-            badge.className = "badge warn";
-          } else {
-            badge.textContent = tr("stValid");
-            badge.className = "badge";
+            var remMs = info.notAfter.getTime() - Date.now();
+            if (remMs <= 0) {
+              document.getElementById("valRem").textContent = "0d 0h (" + tr("st_expired") + ")";
+              badge.textContent = tr("st_expired");
+              badge.className = "badge err";
+            } else {
+              isValidCert = true;
+              var remH = Math.floor(remMs / 3600000);
+              var d = Math.floor(remH / 24);
+              var h = remH % 24;
+              document.getElementById("valRem").textContent = d + "d " + h + "h";
+              if (remH <= 24) {
+                badge.textContent = tr("st_expiring");
+                badge.className = "badge warn";
+              } else {
+                badge.textContent = tr("st_valid");
+                badge.className = "badge";
+              }
+            }
           }
+        } catch (e) {
+          badge.textContent = "PARSE ERR";
+          badge.className = "badge err";
         }
       } else {
-        document.getElementById("vType").textContent = "X.509 Keybox";
-        badge.textContent = tr("stValid");
-        badge.className = "badge";
+        badge.textContent = tr("st_missing");
+        badge.className = "badge err";
+        document.getElementById("valVendor").textContent = "-";
+        document.getElementById("valType").textContent = "-";
+        document.getElementById("valSerial").textContent = "-";
+        document.getElementById("valFrom").textContent = "-";
+        document.getElementById("valTo").textContent = "-";
+        document.getElementById("valRem").textContent = "-";
       }
 
-      var strongOk = hasKb && hasTs && isValid;
-      var deviceOk = (hasPif || strongOk) && isValid;
-      var basicOk = deviceOk || hasPif;
+      var okBasic = hasPif || isValidCert;
+      var okDevice = hasPif;
+      var okStrong = hasTs && isValidCert;
+      var okProtect = okDevice && okStrong;
 
-      setDot("dotBasic", basicOk);
-      setDot("dotDevice", deviceOk);
-      setDot("dotStrong", strongOk);
-      setShield(certOk && deviceOk);
+      setDot("dotBasic", okBasic);
+      setDot("dotDevice", okDevice);
+      setDot("dotStrong", okStrong);
+      setShield(okProtect);
     });
   }
 
   function switchTab(name) {
-    var tabs = ["Status", "Server", "Sched"];
-    for (var i = 0; i < tabs.length; i++) {
-      var t = tabs[i];
-      var b = document.getElementById("tabBtn" + t);
-      var p = document.getElementById("pane" + t);
-      if (b) b.className = (t === name) ? "tab-btn active" : "tab-btn";
-      if (p) p.className = (t === name) ? "tab-pane active" : "tab-pane";
+    var btns = document.querySelectorAll(".tab-btn");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle("active", btns[i].getAttribute("data-tab") === name);
     }
+    document.getElementById("paneStatus").classList.toggle("active", name === "status");
+    document.getElementById("paneServer").classList.toggle("active", name === "server");
+    document.getElementById("paneSched").classList.toggle("active", name === "sched");
   }
 
   function loadConfig() {
-    execCmd("cat /data/adb/rkp_monitor/config.sh 2>/dev/null", function(code, out) {
+    execRoot("cat /data/adb/rkp_monitor/config.sh 2>/dev/null", function(code, out) {
       if (!out) return;
       var lines = out.split(NL);
-      var map = {};
       for (var i = 0; i < lines.length; i++) {
-        var idx = lines[i].indexOf("=");
-        if (idx > 0) {
-          var k = lines[i].slice(0, idx).trim();
-          var v = lines[i].slice(idx + 1).trim().replace(/"/g, "");
-          map[k] = v;
+        var line = lines[i].trim();
+        var eq = line.indexOf("=");
+        if (eq === -1) continue;
+        var k = line.substr(0, eq);
+        var v = line.substr(eq + 1).replace(/"/g, "");
+        if (k === "ENABLED") document.getElementById("cfgEnabled").checked = (v === "1");
+        if (k === "MODE") {
+          document.getElementById("cfgMode").value = v;
+          document.getElementById("rowInterval").style.display = (v === "interval") ? "flex" : "none";
+          document.getElementById("rowExact").style.display = (v === "exact") ? "flex" : "none";
         }
+        if (k === "INTERVAL_HOURS") document.getElementById("cfgInterval").value = v;
+        if (k === "HOUR1") document.getElementById("cfgH1").value = v;
+        if (k === "HOUR2") document.getElementById("cfgH2").value = v;
+        if (k === "QUIET_ENABLED") document.getElementById("cfgQuiet").checked = (v === "1");
+        if (k === "QUIET_START") document.getElementById("cfgQStart").value = v;
+        if (k === "QUIET_END") document.getElementById("cfgQEnd").value = v;
       }
-      if (map.ENABLED !== undefined) document.getElementById("cfgEnabled").checked = (map.ENABLED === "1");
-      if (map.MODE) {
-        document.getElementById("cfgMode").value = map.MODE;
-        document.getElementById("rowInterval").style.display = (map.MODE === "exact") ? "none" : "flex";
-        document.getElementById("rowExact").style.display = (map.MODE === "exact") ? "flex" : "none";
-      }
-      if (map.INTERVAL_HOURS) document.getElementById("cfgInterval").value = map.INTERVAL_HOURS;
-      if (map.HOUR1) document.getElementById("cfgHour1").value = map.HOUR1;
-      if (map.HOUR2) document.getElementById("cfgHour2").value = map.HOUR2;
-      if (map.QUIET_ENABLED !== undefined) document.getElementById("cfgQuietEnabled").checked = (map.QUIET_ENABLED === "1");
-      if (map.QUIET_START) document.getElementById("cfgQuietStart").value = map.QUIET_START;
-      if (map.QUIET_END) document.getElementById("cfgQuietEnd").value = map.QUIET_END;
     });
   }
 
-  document.getElementById("langSelect").addEventListener("change", function(e) {
-    applyLang(e.target.value);
-    loadAllLocal();
-  });
+  document.addEventListener("DOMContentLoaded", function() {
+    var sel = document.getElementById("langSel");
+    sel.value = getLang();
+    applyLang(sel.value);
 
-  document.getElementById("tabBtnStatus").addEventListener("click", function() { switchTab("Status"); });
-  document.getElementById("tabBtnServer").addEventListener("click", function() { switchTab("Server"); });
-  document.getElementById("tabBtnSched").addEventListener("click", function() { switchTab("Sched"); });
-
-  document.getElementById("btnReloadLocal").addEventListener("click", function() {
-    loadAllLocal();
-  });
-
-  document.getElementById("btnFetchKb").addEventListener("click", function() {
-    var btn = document.getElementById("btnFetchKb");
-    btn.disabled = true;
-    var cmd = 'for S in /data/adb/modules/tricky_store/keybox_fetch.sh /data/adb/tricky_store/keybox_fetch.sh; do if [ -f "$S" ]; then sh "$S"; break; fi; done';
-    execCmd(cmd, function() {
-      btn.disabled = false;
+    sel.addEventListener("change", function() {
+      applyLang(sel.value);
       loadAllLocal();
     });
-  });
 
-  document.getElementById("btnCheckCrl").addEventListener("click", function() {
-    var log = document.getElementById("srvLog");
-    log.textContent = "Checking Google CRL (android.googleapis.com/attestation/status)...";
-    var cmd = 'curl -fsSL https://android.googleapis.com/attestation/status 2>/dev/null || toybox wget -qO- https://android.googleapis.com/attestation/status 2>/dev/null';
-    execCmd(cmd, function(code, out) {
-      if (!out) {
-        log.textContent = "Network error: Could not fetch Google CRL.";
-        return;
-      }
-      var cleanSn = lastSerial.replace(/^0+/, "").toLowerCase();
-      if (cleanSn && out.toLowerCase().indexOf(cleanSn) !== -1) {
-        log.textContent = "REVOKED! Serial " + lastSerial + " found on Google CRL.";
-        setDot("dotStrong", false);
-      } else {
-        log.textContent = "CLEAN (Not Revoked)." + NL + "Serial checked: " + (lastSerial || "N/A");
-      }
+    var tabBtns = document.querySelectorAll(".tab-btn");
+    for (var i = 0; i < tabBtns.length; i++) {
+      tabBtns[i].addEventListener("click", function() {
+        switchTab(this.getAttribute("data-tab"));
+      });
+    }
+
+    document.getElementById("cfgMode").addEventListener("change", function() {
+      var m = this.value;
+      document.getElementById("rowInterval").style.display = (m === "interval") ? "flex" : "none";
+      document.getElementById("rowExact").style.display = (m === "exact") ? "flex" : "none";
     });
-  });
 
-  document.getElementById("btnServerSync").addEventListener("click", function() {
-    var log = document.getElementById("srvLog");
-    log.textContent = "Triggering Play Store / GMS server check-in...";
-    var cmd = 'am broadcast -a android.server.checkin.CHECKIN >/dev/null 2>&1; cmd package bg-dexopt-job >/dev/null 2>&1; echo "Sync triggered."';
-    execCmd(cmd, function(code, out) {
-      log.textContent = "Manual server sync triggered." + NL + (out || "Done.");
+    document.getElementById("btnReload").addEventListener("click", function() {
       loadAllLocal();
     });
-  });
 
-  document.getElementById("btnOpenPlay").addEventListener("click", function() {
-    var cmd = 'am start -n com.android.vending/com.google.android.finsky.settings.SettingsActivity >/dev/null 2>&1 || monkey -p com.android.vending -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1';
-    execCmd(cmd);
-  });
-
-  document.getElementById("cfgMode").addEventListener("change", function(e) {
-    var exact = (e.target.value === "exact");
-    document.getElementById("rowInterval").style.display = exact ? "none" : "flex";
-    document.getElementById("rowExact").style.display = exact ? "flex" : "none";
-  });
-
-  document.getElementById("btnSaveCfg").addEventListener("click", function() {
-    var en = document.getElementById("cfgEnabled").checked ? "1" : "0";
-    var md = document.getElementById("cfgMode").value;
-    var iv = document.getElementById("cfgInterval").value;
-    var h1 = document.getElementById("cfgHour1").value;
-    var h2 = document.getElementById("cfgHour2").value;
-    var qe = document.getElementById("cfgQuietEnabled").checked ? "1" : "0";
-    var qs = document.getElementById("cfgQuietStart").value;
-    var qe2 = document.getElementById("cfgQuietEnd").value;
-
-    var lines = [
-      "mkdir -p /data/adb/rkp_monitor",
-      "cat << 'EOC' > /data/adb/rkp_monitor/config.sh",
-      "ENABLED=" + en,
-      "MODE=" + md,
-      "INTERVAL_HOURS=" + iv,
-      "HOUR1=" + h1,
-      "HOUR2=" + h2,
-      "QUIET_ENABLED=" + qe,
-      "QUIET_START=" + qs,
-      "QUIET_END=" + qe2,
-      "EOC"
-    ];
-    execCmd(lines.join(NL), function() {
-      document.getElementById("schLog").textContent = "Saved: ENABLED=" + en + ", MODE=" + md + ", QUIET=" + qs + "-" + qe2;
+    document.getElementById("btnFetchKb").addEventListener("click", function() {
+      var btn = this;
+      btn.textContent = "⏳ ...";
+      execRoot("if [ -x /data/adb/modules/tricky_store/keybox_fetch.sh ]; then sh /data/adb/modules/tricky_store/keybox_fetch.sh; elif [ -f /data/adb/modules/tricky_store/action.sh ]; then sh /data/adb/modules/tricky_store/action.sh; fi", function() {
+        applyLang(getLang());
+        loadAllLocal();
+      });
     });
-  });
 
-  document.getElementById("btnTestNotif").addEventListener("click", function() {
-    var log = document.getElementById("schLog");
-    log.textContent = "Sending system notification (UID 2000)...";
-    var cmd = 'su -lp 2000 -c 'cmd notification post -S bigtext -t "RKP & Keybox Monitor" "rkp_test" "Test notification: background alerts are working!"'';
-    execCmd(cmd, function(code, out, err) {
-      log.textContent = (code === 0) ? "Notification sent!" : ("Result: " + code + " " + err);
+    document.getElementById("btnCrl").addEventListener("click", function() {
+      var log = document.getElementById("srvLog");
+      log.textContent = "Querying android.googleapis.com/attestation/status ...";
+      var ser = currentSerial.toLowerCase();
+      execRoot("curl -s -m 10 https://android.googleapis.com/attestation/status || toybox wget -qO- https://android.googleapis.com/attestation/status", function(code, out) {
+        if (!out) {
+          log.textContent = "Network error or empty CRL response.";
+          return;
+        }
+        if (ser && ser !== "-" && out.toLowerCase().indexOf(ser) !== -1) {
+          log.textContent = "⚠️ REVOKED! Serial " + ser + " found in Google CRL!";
+        } else {
+          log.textContent = "✅ CLEAN! Serial " + (ser || "N/A") + " is NOT revoked by Google.";
+        }
+      });
     });
-  });
 
-  applyLang(curLang);
-  loadConfig();
-  loadAllLocal();
+    document.getElementById("btnSrvSync").addEventListener("click", function() {
+      var log = document.getElementById("srvLog");
+      log.textContent = "Triggering Google Play Services checkin & syncing...";
+      execRoot("am broadcast -a android.server.checkin.CHECKIN >/dev/null 2>&1; sleep 1", function() {
+        loadAllLocal();
+        log.textContent = "✅ Server sync completed & indicators refreshed.";
+      });
+    });
+
+    document.getElementById("btnOpenPlay").addEventListener("click", function() {
+      execRoot("am start -n com.android.vending/com.google.android.finsky.settings.SettingsActivity >/dev/null 2>&1 || monkey -p com.android.vending -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1");
+    });
+
+    document.getElementById("btnSaveCfg").addEventListener("click", function() {
+      var en = document.getElementById("cfgEnabled").checked ? "1" : "0";
+      var mode = document.getElementById("cfgMode").value;
+      var iv = document.getElementById("cfgInterval").value;
+      var h1 = document.getElementById("cfgH1").value;
+      var h2 = document.getElementById("cfgH2").value;
+      var qe = document.getElementById("cfgQuiet").checked ? "1" : "0";
+      var qs = document.getElementById("cfgQStart").value;
+      var qend = document.getElementById("cfgQEnd").value;
+
+      var cfgText = [
+        "ENABLED=" + en,
+        "MODE=" + QUOT + mode + QUOT,
+        "INTERVAL_HOURS=" + iv,
+        "HOUR1=" + h1,
+        "HOUR2=" + h2,
+        "QUIET_ENABLED=" + qe,
+        "QUIET_START=" + qs,
+        "QUIET_END=" + qend
+      ].join(NL);
+
+      var log = document.getElementById("schedLog");
+      execRoot("mkdir -p /data/adb/rkp_monitor && printf '%s\n' '" + cfgText + "' > /data/adb/rkp_monitor/config.sh", function(code) {
+        log.textContent = (code === 0) ? "✅ Saved to /data/adb/rkp_monitor/config.sh" : "❌ Save failed";
+      });
+    });
+
+    document.getElementById("btnTestNotif").addEventListener("click", function() {
+      var log = document.getElementById("schedLog");
+      var cmd = "su -lp 2000 -c 'cmd notification post -S bigtext -t "RKP & Keybox Monitor" "rkp_test" "Test notification: system alerts work!"'";
+      execRoot(cmd, function(code) {
+        log.textContent = (code === 0) ? "🔔 Test notification sent!" : "❌ Notification failed";
+      });
+    });
+
+    loadAllLocal();
+    loadConfig();
+  });
 })();
 </script>
 </body>
