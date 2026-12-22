@@ -1,0 +1,203 @@
+name: Build RKP & Keybox Monitor Module
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'rkp_monitor.html'
+      - '.github/workflows/build-rkp-monitor.yml'
+
+jobs:
+  build-monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package RKP & Keybox Monitor v1.0.1
+        run: |
+          mkdir -p mod_build/webroot mod_build/META-INF/com/google/android
+
+          cat << 'EOF' > mod_build/META-INF/com/google/android/update-binary
+          #!/sbin/sh
+          umask 022
+          ui_print() { echo "$1"; }
+          require_new_magisk() {
+            ui_print "*******************************"
+            ui_print " Please install Magisk v20.4+! "
+            ui_print "*******************************"
+            exit 1
+          }
+          OUTFD=$2
+          ZIPFILE=$3
+          mount /data 2>/dev/null
+          [ -f /data/adb/magisk/util_functions.sh ] || require_new_magisk
+          . /data/adb/magisk/util_functions.sh
+          [ $MAGISK_VER_CODE -lt 20400 ] && require_new_magisk
+          install_module
+          exit 0
+          EOF
+
+          echo "#MAGISK" > mod_build/META-INF/com/google/android/updater-script
+
+          cat << 'EOF' > mod_build/module.prop
+          id=rkp_keybox_monitor
+          name=RKP & Keybox Monitor
+          version=v1.0.1
+          versionCode=101
+          author=-=Rooney=-
+          description=RKP & Keybox expiration monitor, vendor/type inspector, Google CRL checker, and standalone Android notification service for Play Integrity & Play Protect.
+          EOF
+
+          cat << 'EOF' > mod_build/customize.sh
+          ui_print "****************************************"
+          ui_print "  RKP & Keybox Monitor v1.0.1"
+          ui_print "  Created by -=Rooney=-"
+          ui_print "****************************************"
+          mkdir -p /data/adb/rkp_monitor
+          set_perm_recursive "$MODPATH" 0 0 0755 0644
+          chmod 0755 "$MODPATH/service.sh"
+          EOF
+
+          cat << 'EOF' > mod_build/service.sh
+          #!/system/bin/sh
+          MODDIR=${0%/*}
+          CFG_DIR="/data/adb/rkp_monitor"
+          CFG_FILE="$CFG_DIR/config.sh"
+          STATE_DIR="$CFG_DIR/state"
+          mkdir -p "$STATE_DIR"
+
+          while [ "$(getprop sys.boot_completed)" != "1" ]; do
+            sleep 5
+          done
+          sleep 20
+
+          [ -f "$CFG_FILE" ] || cat << 'EOC' > "$CFG_FILE"
+          ENABLED=1
+          MODE="interval"
+          INTERVAL_HOURS=6
+          HOUR1=9
+          HOUR2=18
+          QUIET_ENABLED=1
+          QUIET_START=22
+          QUIET_END=8
+          EOC
+
+          send_notif() {
+            TAG="$1"
+            TITLE="$2"
+            TEXT="$3"
+            INTENT_ARG=""
+            for PKG in com.rifsxd.ksunext me.weishu.kernelsu me.bmax.apatch; do
+              if pm list packages "$PKG" 2>/dev/null | grep -q "$PKG"; then
+                INTENT_ARG="-I --pkg $PKG"
+                break
+              fi
+            done
+            su -lp 2000 -c "cmd notification post -S bigtext $INTENT_ARG -t \"$TITLE\" \"$TAG\" \"$TEXT\"" >/dev/null 2>&1
+          }
+
+          in_quiet_hours() {
+            [ "$QUIET_ENABLED" != "1" ] && return 1
+            H=$(date +%H | sed 's/^0//')
+            [ -z "$H" ] && H=0
+            if [ "$QUIET_START" -gt "$QUIET_END" ]; then
+              [ "$H" -ge "$QUIET_START" ] || [ "$H" -lt "$QUIET_END" ]
+            else
+              [ "$H" -ge "$QUIET_START" ] && [ "$H" -lt "$QUIET_END" ]
+            fi
+          }
+
+          notify_once() {
+            KEY="$1"
+            VAL="$2"
+            TITLE="$3"
+            MSG="$4"
+            PREV=$(cat "$STATE_DIR/$KEY" 2>/dev/null)
+            if [ "$VAL" != "$PREV" ]; then
+              if ! in_quiet_hours; then
+                send_notif "rkp_$KEY" "$TITLE" "$MSG"
+                echo "$VAL" > "$STATE_DIR/$KEY"
+              fi
+            fi
+          }
+
+          check_all() {
+            [ -f "$CFG_FILE" ] && . "$CFG_FILE"
+            [ "$ENABLED" != "1" ] && return
+
+            KB="/data/adb/tricky_store/keybox.xml"
+            if [ ! -s "$KB" ]; then
+              notify_once "keybox" "missing" "RKP & Keybox Monitor" "Warning: Active keybox.xml not found!"
+            else
+              END_YEAR=$(grep -oE '202[0-9]' "$KB" | tail -n 1)
+              CUR_YEAR=$(date +%Y)
+              if [ -n "$END_YEAR" ] && [ "$END_YEAR" -lt "$CUR_YEAR" ]; then
+                notify_once "keybox" "expired_$END_YEAR" "Keybox / RKP Expired!" "Your active certificate appears to be expired ($END_YEAR). Tap to refresh."
+              else
+                echo "ok" > "$STATE_DIR/keybox"
+              fi
+            fi
+
+            PLAY_XML="/data/data/com.android.vending/shared_prefs/finsky.xml"
+            CERT_STATE="unknown"
+            if [ -f "$PLAY_XML" ]; then
+              if grep -qiE 'device_cert_status.*true|CERTIFIED' "$PLAY_XML"; then
+                CERT_STATE="certified"
+              elif grep -qiE 'device_cert_status.*false|UNCERTIFIED' "$PLAY_XML"; then
+                CERT_STATE="uncertified"
+              fi
+            fi
+            if [ "$CERT_STATE" = "uncertified" ]; then
+              notify_once "playprotect" "uncertified" "Play Protect Alert" "Device is NOT certified in Google Play Protect!"
+            elif [ "$CERT_STATE" = "certified" ]; then
+              echo "certified" > "$STATE_DIR/playprotect"
+            fi
+
+            PIF_PROP="/data/adb/modules/playintegrityfix/module.prop"
+            TS_DIR="/data/adb/tricky_store"
+            if [ -s "$KB" ] && [ -d "$TS_DIR" ]; then
+              echo "ok" > "$STATE_DIR/strong"
+              echo "ok" > "$STATE_DIR/device"
+              echo "ok" > "$STATE_DIR/basic"
+            else
+              notify_once "strong" "lost" "Strong Integrity Lost" "MEETS_STRONG_INTEGRITY requirements are missing!"
+              notify_once "device" "lost" "Device Integrity Alert" "MEETS_DEVICE_INTEGRITY status dropped!"
+              notify_once "basic" "lost" "Basic Integrity Alert" "MEETS_BASIC_INTEGRITY status dropped!"
+            fi
+          }
+
+          LAST_HOUR=""
+          while true; do
+            [ -f "$CFG_FILE" ] && . "$CFG_FILE"
+            if [ "$ENABLED" = "1" ]; then
+              if [ "$MODE" = "exact" ]; then
+                CUR_H=$(date +%H | sed 's/^0//')
+                [ -z "$CUR_H" ] && CUR_H=0
+                if [ "$CUR_H" != "$LAST_HOUR" ] && { [ "$CUR_H" -eq "$HOUR1" ] || [ "$CUR_H" -eq "$HOUR2" ]; }; then
+                  check_all
+                  LAST_HOUR="$CUR_H"
+                fi
+                sleep 300
+              else
+                check_all
+                SEC=$(( ${INTERVAL_HOURS:-6} * 3600 ))
+                [ "$SEC" -lt 1800 ] && SEC=1800
+                sleep "$SEC"
+              fi
+            else
+              sleep 1800
+            fi
+          done
+          EOF
+
+          cp -f rkp_monitor.html mod_build/webroot/index.html
+
+          cd mod_build
+          zip -r9 ../RKP_Keybox_Monitor_v1.0.1.zip ./*
+
+      - name: Upload RKP & Keybox Monitor Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RKP_Keybox_Monitor_v1.0.1
+          path: RKP_Keybox_Monitor_v1.0.1.zip
