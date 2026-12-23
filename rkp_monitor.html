@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RKP &amp; Keybox Monitor v2.0</title>
+  <title>RKP &amp; Keybox Monitor v2.1</title>
   <style>
     :root {
       --bg: #0d1117;
@@ -167,7 +167,7 @@
     <div class="header">
       <div class="title-wrap">
         <h1 class="title" id="t_title">RKP &amp; Keybox Monitor</h1>
-        <span class="ver-badge" dir="ltr">v2.0</span>
+        <span class="ver-badge" dir="ltr">v2.1</span>
       </div>
       <div class="header-right">
         <span class="api-badge" id="apiCounter" dir="ltr">0 API</span>
@@ -213,6 +213,7 @@
         <div class="card-title"><span id="t_cert_info">CERTIFICATE &amp; KEYBOX INFO</span></div>
         <div class="kv-list">
           <div class="kv-row"><span class="kv-key" id="t_k_status">Status</span><span class="kv-val" id="vStatus">-</span></div>
+          <div class="kv-row"><span class="kv-key" id="t_k_crl">CRL Status</span><span class="kv-val" id="vCrl">-</span></div>
           <div class="kv-row"><span class="kv-key" id="t_k_vendor">Vendor / Issuer</span><span class="kv-val" id="vVendor">-</span></div>
           <div class="kv-row"><span class="kv-key" id="t_k_type">Type</span><span class="kv-val" id="vType">-</span></div>
           <div class="kv-row"><span class="kv-key" id="t_k_source">Source / Module</span><span class="kv-val" id="vSource">-</span></div>
@@ -233,7 +234,6 @@
         <div class="hint" id="t_srv_hint">Never runs automatically. Network requests are sent only when you press a button below.</div>
         <button class="btn btn-blue" id="btnCheckCRL">Check Google CRL Revocation</button>
         <button class="btn btn-primary" id="btnServerSync">Server Integrity Sync</button>
-        <button class="btn btn-secondary" id="btnOpenPlay">Open Google Play Settings</button>
         <div class="output-box" id="serverOut"></div>
       </div>
     </div>
@@ -292,7 +292,7 @@
     </div>
 
     <div class="footer">
-      <span dir="ltr">RKP &amp; Keybox Monitor v2.0</span> &bull; <span id="t_created">created by</span> <span dir="ltr">-=Rooney=-</span>
+      <span dir="ltr">RKP &amp; Keybox Monitor v2.1</span> &bull; <span id="t_created">created by</span> <span dir="ltr">-=Rooney=-</span>
     </div>
   </div>
 
@@ -313,13 +313,13 @@
       en: {
         title:"RKP & Keybox Monitor", integrity_hdr:"INTEGRITY & PLAY PROTECT", local_mode:"LOCAL",
         tab_status:"Status", tab_server:"Server", tab_schedule:"Scheduler",
-        cert_info:"CERTIFICATE & KEYBOX INFO", k_status:"Status", k_vendor:"Vendor / Issuer",
+        cert_info:"CERTIFICATE & KEYBOX INFO", k_status:"Status", k_crl:"CRL Status", k_vendor:"Vendor / Issuer",
         k_type:"Type", k_source:"Source / Module", k_serial:"Serial Number", k_from:"Valid From",
         k_until:"Expires On", k_left:"Time Remaining",
         btn_refresh:"Refresh Keybox (keybox_fetch.sh)", btn_reload:"Reload Local Data",
         srv_hdr:"MANUAL SERVER CHECKS",
         srv_hint:"Never runs automatically. Network requests are sent only when you press a button below.",
-        btn_crl:"Check Google CRL Revocation", btn_sync:"Server Integrity Sync", btn_play:"Open Google Play Settings",
+        btn_crl:"Check Google CRL Revocation", btn_sync:"Server Integrity Sync",
         sch_hdr:"SCHEDULER & QUIET HOURS", sch_enable:"Enable Background Alerts",
         sch_enable_sub:"5 independent status-bar channels", sch_mode:"Check Mode",
         mode_interval:"Every X hours", mode_exact:"Exact daily hours", sch_interval:"Interval (hours)",
@@ -330,18 +330,27 @@
         saved_ok:"Settings saved to /data/adb/rkp_monitor/config.sh",
         notif_sent:"Test notification triggered via background daemon!",
         api_suffix:"API", api_zero:"0 API",
-        run_fetch:"Running keybox_fetch.sh...", reloading:"Reloading...", crl_query:"Querying Google CRL via root shell (CORS-free)...", crl_err:"CRL fetch error: ", crl_revoked:"REVOKED! Serial found in Google CRL:", crl_clean:"CLEAN (Not Revoked)", crl_checked:"Checked serial: ", sync_start:"Dispatching Play Store / GMS checkin broadcast...", sync_done:"Server sync broadcast dispatched."
+        run_fetch:"Running keybox_fetch.sh...", reloading:"Reloading...",
+        crl_query:"Querying Google CRL via root shell (CORS-free)...",
+        crl_err:"CRL fetch error: ",
+        crl_no_serial:"No serial number found in keybox.xml! Cannot verify CRL.",
+        crl_revoked:"REVOKED! Serial found in Google CRL:",
+        crl_clean:"CLEAN (Not Revoked)",
+        crl_unchecked:"Not checked",
+        crl_checked:"Checked serials: ",
+        sync_start:"Dispatching Play Store / GMS checkin broadcast...",
+        sync_done:"Server sync broadcast dispatched."
       },
       hu: {
         title:"RKP & Keybox Monitor", integrity_hdr:"INTEGRITÁS ÉS PLAY PROTECT", local_mode:"HELYI",
         tab_status:"Állapot", tab_server:"Szerver", tab_schedule:"Ütemező",
-        cert_info:"TANÚSÍTVÁNY ÉS KEYBOX ADATOK", k_status:"Állapot", k_vendor:"Gyártó / Kiállító",
+        cert_info:"TANÚSÍTVÁNY ÉS KEYBOX ADATOK", k_status:"Állapot", k_crl:"CRL állapot", k_vendor:"Gyártó / Kiállító",
         k_type:"Típus", k_source:"Forrás / Modul", k_serial:"Sorozatszám", k_from:"Érvényes ettől",
         k_until:"Lejárat ideje", k_left:"Hátralévő idő",
         btn_refresh:"Keybox frissítése (keybox_fetch.sh)", btn_reload:"Helyi adatok újratöltése",
         srv_hdr:"KÉZI SZERVER ELLENŐRZÉS",
         srv_hint:"Soha nem fut automatikusan. Hálózati kérés kizárólag gombnyomásra indul.",
-        btn_crl:"Google CRL visszavonás ellenőrzése", btn_sync:"Szerver oldali szinkron", btn_play:"Google Play Beállítások megnyitása",
+        btn_crl:"Google CRL visszavonás ellenőrzése", btn_sync:"Szerver oldali szinkron",
         sch_hdr:"ÜTEMEZŐ ÉS CSENDES IDŐSZAK", sch_enable:"Háttér-értesítések engedélyezése",
         sch_enable_sub:"5 független értesítési csatorna", sch_mode:"Ellenőrzési mód",
         mode_interval:"Óránkénti ciklus", mode_exact:"Pontos napi óra", sch_interval:"Időköz (óra)",
@@ -352,18 +361,27 @@
         saved_ok:"Beállítások elmentve: /data/adb/rkp_monitor/config.sh",
         notif_sent:"Tesztértesítés elküldve a háttérfolyamatnak!",
         api_suffix:"API KÉRÉS", api_zero:"0 API KÉRÉS",
-        run_fetch:"keybox_fetch.sh futtatása...", reloading:"Újratöltés...", crl_query:"Google CRL lekérdezése root shellből (CORS-mentes)...", crl_err:"CRL lekérési hiba: ", crl_revoked:"VISSZAVONVA! A sorozatszám szerepel a Google CRL listán:", crl_clean:"TISZTA (Nincs visszavonva)", crl_checked:"Ellenőrzött sorozatszám: ", sync_start:"Play Áruház / GMS szinkron kérés küldése...", sync_done:"Szerver oldali szinkron kérés elküldve."
+        run_fetch:"keybox_fetch.sh futtatása...", reloading:"Újratöltés...",
+        crl_query:"Google CRL lekérdezése root shellből (CORS-mentes)...",
+        crl_err:"CRL lekérési hiba: ",
+        crl_no_serial:"Nem található sorozatszám a keybox.xml-ben! A CRL ellenőrzés nem végezhető el.",
+        crl_revoked:"VISSZAVONVA! A sorozatszám szerepel a Google CRL listán:",
+        crl_clean:"TISZTA (Nincs visszavonva)",
+        crl_unchecked:"Nincs ellenőrizve",
+        crl_checked:"Ellenőrzött sorozatszámok: ",
+        sync_start:"Play Áruház / GMS szinkron kérés küldése...",
+        sync_done:"Szerver oldali szinkron kérés elküldve."
       },
       de: {
         title:"RKP & Keybox Monitor", integrity_hdr:"INTEGRITÄT & PLAY PROTECT", local_mode:"LOKAL",
         tab_status:"Status", tab_server:"Server", tab_schedule:"Zeitplan",
-        cert_info:"ZERTIFIKAT & KEYBOX-INFO", k_status:"Status", k_vendor:"Hersteller / Aussteller",
+        cert_info:"ZERTIFIKAT & KEYBOX-INFO", k_status:"Status", k_crl:"CRL-Status", k_vendor:"Hersteller / Aussteller",
         k_type:"Typ", k_source:"Quelle / Modul", k_serial:"Seriennummer", k_from:"Gültig ab",
         k_until:"Läuft ab am", k_left:"Restzeit",
         btn_refresh:"Keybox aktualisieren", btn_reload:"Lokale Daten neu laden",
         srv_hdr:"MANUELLE SERVERPRÜFUNG",
         srv_hint:"Läuft niemals automatisch. Anfragen nur auf Knopfdruck.",
-        btn_crl:"Google CRL-Widerruf prüfen", btn_sync:"Server-Integritätssync", btn_play:"Play Store-Einstellungen öffnen",
+        btn_crl:"Google CRL-Widerruf prüfen", btn_sync:"Server-Integritätssync",
         sch_hdr:"ZEITPLAN & RUHEZEITEN", sch_enable:"Hintergrund-Benachrichtigungen",
         sch_enable_sub:"5 unabhängige Kanäle", sch_mode:"Prüfmodus",
         mode_interval:"Alle X Stunden", mode_exact:"Feste Uhrzeiten", sch_interval:"Intervall (Std.)",
@@ -373,18 +391,24 @@
         type_rkp:"RKP (Kurzlebig)", type_static:"Statische Keybox",
         saved_ok:"Einstellungen gespeichert.", notif_sent:"Test-Benachrichtigung ausgelöst!",
         api_suffix:"API", api_zero:"0 API",
-        run_fetch:"keybox_fetch.sh wird ausgeführt...", reloading:"Wird neu geladen...", crl_query:"Google CRL wird über Root-Shell abgefragt...", crl_err:"CRL-Fehler: ", crl_revoked:"WIDERRUFEN! Seriennummer in Google CRL gefunden:", crl_clean:"SAUBER (Nicht widerrufen)", crl_checked:"Geprüfte Seriennummer: ", sync_start:"Play Store / GMS-Checkin wird gesendet...", sync_done:"Server-Sync-Broadcast gesendet."
+        run_fetch:"keybox_fetch.sh wird ausgeführt...", reloading:"Wird neu geladen...",
+        crl_query:"Google CRL wird über Root-Shell abgefragt...", crl_err:"CRL-Fehler: ",
+        crl_no_serial:"Keine Seriennummer gefunden!",
+        crl_revoked:"WIDERRUFEN! Seriennummer in Google CRL gefunden:",
+        crl_clean:"SAUBER (Nicht widerrufen)", crl_unchecked:"Nicht geprüft",
+        crl_checked:"Geprüfte Seriennummern: ",
+        sync_start:"Play Store / GMS-Checkin wird gesendet...", sync_done:"Server-Sync-Broadcast gesendet."
       },
       fr: {
         title:"RKP & Keybox Monitor", integrity_hdr:"INTÉGRITÉ & PLAY PROTECT", local_mode:"LOCAL",
         tab_status:"Statut", tab_server:"Serveur", tab_schedule:"Planificateur",
-        cert_info:"INFOS CERTIFICAT & KEYBOX", k_status:"Statut", k_vendor:"Fabricant / Émetteur",
+        cert_info:"INFOS CERTIFICAT & KEYBOX", k_status:"Statut", k_crl:"Statut CRL", k_vendor:"Fabricant / Émetteur",
         k_type:"Type", k_source:"Source / Module", k_serial:"Numéro de série", k_from:"Valide depuis",
         k_until:"Expire le", k_left:"Temps restant",
         btn_refresh:"Actualiser Keybox", btn_reload:"Recharger les données",
         srv_hdr:"VÉRIFICATIONS SERVEUR",
         srv_hint:"Ne s'exécute jamais automatiquement. Uniquement sur action manuelle.",
-        btn_crl:"Vérifier la révocation CRL", btn_sync:"Synchro intégrité serveur", btn_play:"Ouvrir paramètres Play Store",
+        btn_crl:"Vérifier la révocation CRL", btn_sync:"Synchro intégrité serveur",
         sch_hdr:"PLANIFICATEUR & SILENCE", sch_enable:"Activer les alertes",
         sch_enable_sub:"5 canaux indépendants", sch_mode:"Mode de vérification",
         mode_interval:"Toutes les X heures", mode_exact:"Heures fixes", sch_interval:"Intervalle (h)",
@@ -394,18 +418,24 @@
         type_rkp:"RKP (Courte durée)", type_static:"Keybox statique",
         saved_ok:"Paramètres enregistrés.", notif_sent:"Notification test déclenchée !",
         api_suffix:"API", api_zero:"0 API",
-        run_fetch:"Exécution de keybox_fetch.sh...", reloading:"Rechargement...", crl_query:"Requête Google CRL via shell root...", crl_err:"Erreur CRL : ", crl_revoked:"RÉVOQUÉ ! Numéro trouvé dans Google CRL :", crl_clean:"PROPRE (Non révoqué)", crl_checked:"Série vérifiée : ", sync_start:"Envoi du broadcast de synchro GMS...", sync_done:"Broadcast de synchronisation envoyé."
+        run_fetch:"Exécution de keybox_fetch.sh...", reloading:"Rechargement...",
+        crl_query:"Requête Google CRL via shell root...", crl_err:"Erreur CRL : ",
+        crl_no_serial:"Aucun numéro de série trouvé !",
+        crl_revoked:"RÉVOQUÉ ! Numéro trouvé dans Google CRL :",
+        crl_clean:"PROPRE (Non révoqué)", crl_unchecked:"Non vérifié",
+        crl_checked:"Séries vérifiées : ",
+        sync_start:"Envoi du broadcast de synchro GMS...", sync_done:"Broadcast de synchronisation envoyé."
       },
       es: {
         title:"RKP & Keybox Monitor", integrity_hdr:"INTEGRIDAD Y PLAY PROTECT", local_mode:"LOCAL",
         tab_status:"Estado", tab_server:"Servidor", tab_schedule:"Programador",
-        cert_info:"INFO CERTIFICADO Y KEYBOX", k_status:"Estado", k_vendor:"Fabricante / Emisor",
+        cert_info:"INFO CERTIFICADO Y KEYBOX", k_status:"Estado", k_crl:"Estado CRL", k_vendor:"Fabricante / Emisor",
         k_type:"Tipo", k_source:"Fuente / Módulo", k_serial:"Número de serie", k_from:"Válido desde",
         k_until:"Expira el", k_left:"Tiempo restante",
         btn_refresh:"Actualizar Keybox", btn_reload:"Recargar datos locales",
         srv_hdr:"COMPROBACIONES DE SERVIDOR",
         srv_hint:"Nunca se ejecuta automáticamente. Solo al pulsar un botón.",
-        btn_crl:"Comprobar revocación CRL", btn_sync:"Sincronizar integridad", btn_play:"Abrir ajustes Play Store",
+        btn_crl:"Comprobar revocación CRL", btn_sync:"Sincronizar integridad",
         sch_hdr:"PROGRAMADOR Y NO MOLESTAR", sch_enable:"Alertas en segundo plano",
         sch_enable_sub:"5 canales independientes", sch_mode:"Modo",
         mode_interval:"Cada X horas", mode_exact:"Horas fijas", sch_interval:"Intervalo (h)",
@@ -415,18 +445,24 @@
         type_rkp:"RKP (Corta duración)", type_static:"Keybox estático",
         saved_ok:"Ajustes guardados.", notif_sent:"¡Notificación de prueba enviada!",
         api_suffix:"API", api_zero:"0 API",
-        run_fetch:"Ejecutando keybox_fetch.sh...", reloading:"Recargando...", crl_query:"Consultando Google CRL mediante root shell...", crl_err:"Error de CRL: ", crl_revoked:"¡REVOCADO! Serie encontrada en Google CRL:", crl_clean:"LIMPIO (No revocado)", crl_checked:"Serie comprobada: ", sync_start:"Enviando broadcast de sincronización GMS...", sync_done:"Broadcast de sincronización enviado."
+        run_fetch:"Ejecutando keybox_fetch.sh...", reloading:"Recargando...",
+        crl_query:"Consultando Google CRL mediante root shell...", crl_err:"Error de CRL: ",
+        crl_no_serial:"No se encontró número de serie.",
+        crl_revoked:"¡REVOCADO! Serie encontrada en Google CRL:",
+        crl_clean:"LIMPIO (No revocado)", crl_unchecked:"No comprobado",
+        crl_checked:"Series comprobadas: ",
+        sync_start:"Enviando broadcast de sincronización GMS...", sync_done:"Broadcast de sincronización enviado."
       },
       it: {
         title:"RKP & Keybox Monitor", integrity_hdr:"INTEGRITÀ E PLAY PROTECT", local_mode:"LOCALE",
         tab_status:"Stato", tab_server:"Server", tab_schedule:"Pianificatore",
-        cert_info:"INFO CERTIFICATO E KEYBOX", k_status:"Stato", k_vendor:"Produttore / Emittente",
+        cert_info:"INFO CERTIFICATO E KEYBOX", k_status:"Stato", k_crl:"Stato CRL", k_vendor:"Produttore / Emittente",
         k_type:"Tipo", k_source:"Sorgente / Modulo", k_serial:"Numero di serie", k_from:"Valido dal",
         k_until:"Scade il", k_left:"Tempo rimanente",
         btn_refresh:"Aggiorna Keybox", btn_reload:"Ricarica dati locali",
         srv_hdr:"CONTROLLI SERVER MANUALI",
         srv_hint:"Non viene mai eseguito automaticamente. Solo su richiesta manuale.",
-        btn_crl:"Verifica revoca CRL Google", btn_sync:"Sincronizza integrità server", btn_play:"Apri impostazioni Play Store",
+        btn_crl:"Verifica revoca CRL Google", btn_sync:"Sincronizza integrità server",
         sch_hdr:"PIANIFICATORE E SILENZIOSO", sch_enable:"Avvisi in background",
         sch_enable_sub:"5 canali indipendenti", sch_mode:"Modalità",
         mode_interval:"Ogni X ore", mode_exact:"Orari fissi", sch_interval:"Intervallo (h)",
@@ -436,18 +472,24 @@
         type_rkp:"RKP (Breve durata)", type_static:"Keybox statico",
         saved_ok:"Impostazioni salvate.", notif_sent:"Notifica di prova inviata!",
         api_suffix:"API", api_zero:"0 API",
-        run_fetch:"Esecuzione di keybox_fetch.sh...", reloading:"Ricaricamento...", crl_query:"Interrogazione Google CRL da root shell...", crl_err:"Errore CRL: ", crl_revoked:"REVOCATO! Seriale trovato in Google CRL:", crl_clean:"PULITO (Non revocato)", crl_checked:"Seriale controllato: ", sync_start:"Invio broadcast di sincronizzazione GMS...", sync_done:"Broadcast di sincronizzazione inviato."
+        run_fetch:"Esecuzione di keybox_fetch.sh...", reloading:"Ricaricamento...",
+        crl_query:"Interrogazione Google CRL da root shell...", crl_err:"Errore CRL: ",
+        crl_no_serial:"Nessun seriale trovato.",
+        crl_revoked:"REVOCATO! Seriale trovato in Google CRL:",
+        crl_clean:"PULITO (Non revocato)", crl_unchecked:"Non controllato",
+        crl_checked:"Seriali controllati: ",
+        sync_start:"Invio broadcast di sincronizzazione GMS...", sync_done:"Broadcast di sincronizzazione inviato."
       },
       pt: {
         title:"RKP & Keybox Monitor", integrity_hdr:"INTEGRIDADE E PLAY PROTECT", local_mode:"LOCAL",
         tab_status:"Status", tab_server:"Servidor", tab_schedule:"Agenda",
-        cert_info:"INFO CERTIFICADO E KEYBOX", k_status:"Status", k_vendor:"Fabricante / Emissor",
+        cert_info:"INFO CERTIFICADO E KEYBOX", k_status:"Status", k_crl:"Status CRL", k_vendor:"Fabricante / Emissor",
         k_type:"Tipo", k_source:"Origem / Módulo", k_serial:"Número de série", k_from:"Válido desde",
         k_until:"Expira em", k_left:"Tempo restante",
         btn_refresh:"Atualizar Keybox", btn_reload:"Recarregar dados",
         srv_hdr:"VERIFICAÇÕES MANUAIS",
         srv_hint:"Nunca executa automaticamente. Apenas ao clicar.",
-        btn_crl:"Verificar revogação CRL", btn_sync:"Sincronizar integridade", btn_play:"Abrir ajustes Play Store",
+        btn_crl:"Verificar revogação CRL", btn_sync:"Sincronizar integridade",
         sch_hdr:"AGENDA E SILÊNCIO", sch_enable:"Alertas em segundo plano",
         sch_enable_sub:"5 canais independentes", sch_mode:"Modo",
         mode_interval:"A cada X horas", mode_exact:"Horários fixos", sch_interval:"Intervalo (h)",
@@ -457,18 +499,24 @@
         type_rkp:"RKP (Curta duração)", type_static:"Keybox estático",
         saved_ok:"Configurações salvas.", notif_sent:"Notificação de teste disparada!",
         api_suffix:"API", api_zero:"0 API",
-        run_fetch:"Executando keybox_fetch.sh...", reloading:"Recarregando...", crl_query:"Consultando Google CRL via root shell...", crl_err:"Erro CRL: ", crl_revoked:"REVOGADO! Série encontrada na Google CRL:", crl_clean:"LIMPO (Não revogado)", crl_checked:"Série verificada: ", sync_start:"Enviando broadcast de sincronização GMS...", sync_done:"Broadcast de sincronização enviado."
+        run_fetch:"Executando keybox_fetch.sh...", reloading:"Recarregando...",
+        crl_query:"Consultando Google CRL via root shell...", crl_err:"Erro CRL: ",
+        crl_no_serial:"Nenhum número de série encontrado.",
+        crl_revoked:"REVOGADO! Série encontrada na Google CRL:",
+        crl_clean:"LIMPO (Não revogado)", crl_unchecked:"Não verificado",
+        crl_checked:"Séries verificadas: ",
+        sync_start:"Enviando broadcast de sincronização GMS...", sync_done:"Broadcast de sincronização enviado."
       },
       ru: {
         title:"RKP & Keybox Monitor", integrity_hdr:"ЦЕЛОСТНОСТЬ И PLAY PROTECT", local_mode:"ЛОКАЛЬНО",
         tab_status:"Статус", tab_server:"Сервер", tab_schedule:"Расписание",
-        cert_info:"СЕРТИФИКАТ И KEYBOX", k_status:"Статус", k_vendor:"Производитель",
+        cert_info:"СЕРТИФИКАТ И KEYBOX", k_status:"Статус", k_crl:"Статус CRL", k_vendor:"Производитель",
         k_type:"Тип", k_source:"Источник / Модуль", k_serial:"Серийный номер", k_from:"Действует с",
         k_until:"Истекает", k_left:"Осталось",
         btn_refresh:"Обновить Keybox", btn_reload:"Обновить данные",
         srv_hdr:"РУЧНАЯ ПРОВЕРКА СЕРВЕРА",
         srv_hint:"Не запускается автоматически. Только по нажатию кнопки.",
-        btn_crl:"Проверить отзыв Google CRL", btn_sync:"Синхронизация целостности", btn_play:"Открыть настройки Play",
+        btn_crl:"Проверить отзыв Google CRL", btn_sync:"Синхронизация целостности",
         sch_hdr:"РАСПИСАНИЕ И ТИХИЙ РЕЖИМ", sch_enable:"Фоновые уведомления",
         sch_enable_sub:"5 независимых каналов", sch_mode:"Режим",
         mode_interval:"Каждые X часов", mode_exact:"По часам", sch_interval:"Интервал (ч)",
@@ -478,18 +526,24 @@
         type_rkp:"RKP (Краткосрочный)", type_static:"Статический Keybox",
         saved_ok:"Настройки сохранены.", notif_sent:"Тестовое уведомление отправлено!",
         api_suffix:"API", api_zero:"0 API",
-        run_fetch:"Запуск keybox_fetch.sh...", reloading:"Перезагрузка...", crl_query:"Запрос Google CRL через root shell...", crl_err:"Ошибка CRL: ", crl_revoked:"ОТОЗВАН! Серийный номер найден в Google CRL:", crl_clean:"ЧИСТО (Не отозван)", crl_checked:"Проверенный номер: ", sync_start:"Отправка broadcast синхронизации GMS...", sync_done:"Broadcast синхронизации отправлен."
+        run_fetch:"Запуск keybox_fetch.sh...", reloading:"Перезагрузка...",
+        crl_query:"Запрос Google CRL через root shell...", crl_err:"Ошибка CRL: ",
+        crl_no_serial:"Серийный номер не найден.",
+        crl_revoked:"ОТОЗВАН! Серийный номер найден в Google CRL:",
+        crl_clean:"ЧИСТО (Не отозван)", crl_unchecked:"Не проверено",
+        crl_checked:"Проверенные номера: ",
+        sync_start:"Отправка broadcast синхронизации GMS...", sync_done:"Broadcast синхронизации отправлен."
       },
       pl: {
         title:"RKP & Keybox Monitor", integrity_hdr:"INTEGRALNOŚĆ I PLAY PROTECT", local_mode:"LOKALNIE",
         tab_status:"Status", tab_server:"Serwer", tab_schedule:"Harmonogram",
-        cert_info:"CERTYFIKAT I KEYBOX", k_status:"Status", k_vendor:"Producent / Wystawca",
+        cert_info:"CERTYFIKAT I KEYBOX", k_status:"Status", k_crl:"Status CRL", k_vendor:"Producent / Wystawca",
         k_type:"Typ", k_source:"Źródło / Moduł", k_serial:"Numer seryjny", k_from:"Ważny od",
         k_until:"Wygasa", k_left:"Pozostało",
         btn_refresh:"Odśwież Keybox", btn_reload:"Przeładuj dane",
         srv_hdr:"RĘCZNE SPRAWDZANIE SERWERA",
         srv_hint:"Nigdy nie uruchamia się automatycznie.",
-        btn_crl:"Sprawdź unieważnienie CRL", btn_sync:"Synchronizacja integralności", btn_play:"Otwórz ustawienia Play",
+        btn_crl:"Sprawdź unieważnienie CRL", btn_sync:"Synchronizacja integralności",
         sch_hdr:"HARMONOGRAM I CISZA", sch_enable:"Powiadomienia w tle",
         sch_enable_sub:"5 niezależnych kanałów", sch_mode:"Tryb",
         mode_interval:"Co X godzin", mode_exact:"Stałe godziny", sch_interval:"Interwał (h)",
@@ -499,18 +553,24 @@
         type_rkp:"RKP (Krótkotrwały)", type_static:"Statyczny Keybox",
         saved_ok:"Ustawienia zapisane.", notif_sent:"Wysłano powiadomienie testowe!",
         api_suffix:"API", api_zero:"0 API",
-        run_fetch:"Uruchamianie keybox_fetch.sh...", reloading:"Przeładowywanie...", crl_query:"Odpytywanie Google CRL przez root shell...", crl_err:"Błąd CRL: ", crl_revoked:"UNIEWAŻNIONY! Numer w Google CRL:", crl_clean:"CZYSTY (Nieunieważniony)", crl_checked:"Sprawdzony numer: ", sync_start:"Wysyłanie broadcastu synchronizacji GMS...", sync_done:"Broadcast synchronizacji wysłany."
+        run_fetch:"Uruchamianie keybox_fetch.sh...", reloading:"Przeładowywanie...",
+        crl_query:"Odpytywanie Google CRL przez root shell...", crl_err:"Błąd CRL: ",
+        crl_no_serial:"Nie znaleziono numeru seryjnego.",
+        crl_revoked:"UNIEWAŻNIONY! Numer w Google CRL:",
+        crl_clean:"CZYSTY (Nieunieważniony)", crl_unchecked:"Nie sprawdzono",
+        crl_checked:"Sprawdzone numery: ",
+        sync_start:"Wysyłanie broadcastu synchronizacji GMS...", sync_done:"Broadcast synchronizacji wysłany."
       },
       cs: {
         title:"RKP & Keybox Monitor", integrity_hdr:"INTEGRITA A PLAY PROTECT", local_mode:"LOKÁLNĚ",
         tab_status:"Stav", tab_server:"Server", tab_schedule:"Plánovač",
-        cert_info:"CERTIFIKÁT A KEYBOX", k_status:"Stav", k_vendor:"Výrobce / Vydavatel",
+        cert_info:"CERTIFIKÁT A KEYBOX", k_status:"Stav", k_crl:"Stav CRL", k_vendor:"Výrobce / Vydavatel",
         k_type:"Typ", k_source:"Zdroj / Modul", k_serial:"Sériové číslo", k_from:"Platný od",
         k_until:"Vyprší", k_left:"Zbývá času",
         btn_refresh:"Obnovit Keybox", btn_reload:"Znovu načíst data",
         srv_hdr:"RUČNÍ KONTROLA SERVERU",
         srv_hint:"Nikdy se nespouští automaticky.",
-        btn_crl:"Zkontrolovat Google CRL", btn_sync:"Synchronizace integrity", btn_play:"Otevřít nastavení Play",
+        btn_crl:"Zkontrolovat Google CRL", btn_sync:"Synchronizace integrity",
         sch_hdr:"PLÁNOVAČ A TICHÝ REŽIM", sch_enable:"Upozornění na pozadí",
         sch_enable_sub:"5 nezávislých kanálů", sch_mode:"Režim",
         mode_interval:"Každých X hodin", mode_exact:"Pevné hodiny", sch_interval:"Interval (h)",
@@ -520,18 +580,24 @@
         type_rkp:"RKP (Krátkodobý)", type_static:"Statický Keybox",
         saved_ok:"Nastavení uloženo.", notif_sent:"Testovací oznámení odesláno!",
         api_suffix:"API", api_zero:"0 API",
-        run_fetch:"Spouštění keybox_fetch.sh...", reloading:"Načítání...", crl_query:"Dotazování Google CRL přes root shell...", crl_err:"Chyba CRL: ", crl_revoked:"ZNEPLATNĚNO! Sériové číslo v Google CRL:", crl_clean:"ČISTÉ (Nezneplatněno)", crl_checked:"Kontrolované číslo: ", sync_start:"Odesílání broadcastu synchronizace GMS...", sync_done:"Broadcast synchronizace odeslán."
+        run_fetch:"Spouštění keybox_fetch.sh...", reloading:"Načítání...",
+        crl_query:"Dotazování Google CRL přes root shell...", crl_err:"Chyba CRL: ",
+        crl_no_serial:"Sériové číslo nenalezeno.",
+        crl_revoked:"ZNEPLATNĚNO! Sériové číslo v Google CRL:",
+        crl_clean:"ČISTÉ (Nezneplatněno)", crl_unchecked:"Nezkontrolováno",
+        crl_checked:"Kontrolovaná čísla: ",
+        sync_start:"Odesílání broadcastu synchronizace GMS...", sync_done:"Broadcast synchronizace odeslán."
       },
       sr: {
         title:"RKP & Keybox Monitor", integrity_hdr:"INTEGRITET I PLAY PROTECT", local_mode:"LOKALNO",
         tab_status:"Status", tab_server:"Server", tab_schedule:"Raspored",
-        cert_info:"SERTIFIKAT I KEYBOX", k_status:"Status", k_vendor:"Proizvođač / Izdavač",
+        cert_info:"SERTIFIKAT I KEYBOX", k_status:"Status", k_crl:"CRL status", k_vendor:"Proizvođač / Izdavač",
         k_type:"Tip", k_source:"Izvor / Modul", k_serial:"Serijski broj", k_from:"Važi od",
         k_until:"Ističe", k_left:"Preostalo",
         btn_refresh:"Osveži Keybox", btn_reload:"Učitaj lokalne podatke",
         srv_hdr:"RUČNA PROVERA SERVERA",
         srv_hint:"Nikada se ne pokreće automatski. Samo na klik.",
-        btn_crl:"Proveri Google CRL", btn_sync:"Sinhronizuj integritet", btn_play:"Otvori podešavanja Play",
+        btn_crl:"Proveri Google CRL", btn_sync:"Sinhronizuj integritet",
         sch_hdr:"RASPORED I TIHI REŽIM", sch_enable:"Pozadinska obaveštenja",
         sch_enable_sub:"5 nezavisnih kanala", sch_mode:"Režim",
         mode_interval:"Na svakih X sati", mode_exact:"Tačni sati", sch_interval:"Interval (h)",
@@ -541,18 +607,24 @@
         type_rkp:"RKP (Kratkoročni)", type_static:"Statički Keybox",
         saved_ok:"Podešavanja sačuvana.", notif_sent:"Test obaveštenje poslato!",
         api_suffix:"API", api_zero:"0 API",
-        run_fetch:"Pokretanje keybox_fetch.sh...", reloading:"Ponovno učitavanje...", crl_query:"Provera Google CRL preko root shell-a...", crl_err:"CRL greška: ", crl_revoked:"OPOZVAN! Serijski broj je na Google CRL listi:", crl_clean:"ČIST (Nije opozvan)", crl_checked:"Provereni broj: ", sync_start:"Slanje GMS sinhronizacije...", sync_done:"Zahtev za sinhronizaciju poslat."
+        run_fetch:"Pokretanje keybox_fetch.sh...", reloading:"Ponovno učitavanje...",
+        crl_query:"Provera Google CRL preko root shell-a...", crl_err:"CRL greška: ",
+        crl_no_serial:"Serijski broj nije pronađen.",
+        crl_revoked:"OPOZVAN! Serijski broj je na Google CRL listi:",
+        crl_clean:"ČIST (Nije opozvan)", crl_unchecked:"Nije provereno",
+        crl_checked:"Provereni brojevi: ",
+        sync_start:"Slanje GMS sinhronizacije...", sync_done:"Zahtev za sinhronizaciju poslat."
       },
       hr: {
         title:"RKP & Keybox Monitor", integrity_hdr:"INTEGRITET I PLAY PROTECT", local_mode:"LOKALNO",
         tab_status:"Status", tab_server:"Poslužitelj", tab_schedule:"Raspored",
-        cert_info:"CERTIFIKAT I KEYBOX", k_status:"Status", k_vendor:"Proizvođač / Izdavatelj",
+        cert_info:"CERTIFIKAT I KEYBOX", k_status:"Status", k_crl:"CRL status", k_vendor:"Proizvođač / Izdavatelj",
         k_type:"Vrsta", k_source:"Izvor / Modul", k_serial:"Serijski broj", k_from:"Vrijedi od",
         k_until:"Ističe", k_left:"Preostalo",
         btn_refresh:"Osvježi Keybox", btn_reload:"Učitaj lokalne podatke",
         srv_hdr:"RUČNA PROVJERA POSLUŽITELJA",
         srv_hint:"Nikada se ne pokreće automatski.",
-        btn_crl:"Provjeri Google CRL", btn_sync:"Sinkroniziraj integritet", btn_play:"Otvori postavke Play",
+        btn_crl:"Provjeri Google CRL", btn_sync:"Sinkroniziraj integritet",
         sch_hdr:"RASPORED I TIHI NAČIN", sch_enable:"Pozadinske obavijesti",
         sch_enable_sub:"5 neovisnih kanala", sch_mode:"Način",
         mode_interval:"Svakih X sati", mode_exact:"Točni sati", sch_interval:"Interval (h)",
@@ -562,18 +634,24 @@
         type_rkp:"RKP (Kratkoročni)", type_static:"Statički Keybox",
         saved_ok:"Postavke spremljene.", notif_sent:"Test obavijest poslana!",
         api_suffix:"API", api_zero:"0 API",
-        run_fetch:"Pokretanje keybox_fetch.sh...", reloading:"Ponovno učitavanje...", crl_query:"Provjera Google CRL preko root shell-a...", crl_err:"CRL greška: ", crl_revoked:"OPOZVAN! Serijski broj je na Google CRL listi:", crl_clean:"ČIST (Nije opozvan)", crl_checked:"Provjereni broj: ", sync_start:"Slanje GMS sinkronizacije...", sync_done:"Zahtjev za sinkronizaciju poslan."
+        run_fetch:"Pokretanje keybox_fetch.sh...", reloading:"Ponovno učitavanje...",
+        crl_query:"Provjera Google CRL preko root shell-a...", crl_err:"CRL greška: ",
+        crl_no_serial:"Serijski broj nije pronađen.",
+        crl_revoked:"OPOZVAN! Serijski broj je na Google CRL listi:",
+        crl_clean:"ČIST (Nije opozvan)", crl_unchecked:"Nije provjereno",
+        crl_checked:"Provjereni brojevi: ",
+        sync_start:"Slanje GMS sinkronizacije...", sync_done:"Zahtjev za sinkronizaciju poslan."
       },
       tr: {
         title:"RKP & Keybox Monitor", integrity_hdr:"BÜTÜNLÜK VE PLAY PROTECT", local_mode:"YEREL",
         tab_status:"Durum", tab_server:"Sunucu", tab_schedule:"Zamanlayıcı",
-        cert_info:"SERTİFİKA VE KEYBOX", k_status:"Durum", k_vendor:"Üretici / Sağlayıcı",
+        cert_info:"SERTİFİKA VE KEYBOX", k_status:"Durum", k_crl:"CRL Durumu", k_vendor:"Üretici / Sağlayıcı",
         k_type:"Tür", k_source:"Kaynak / Modül", k_serial:"Seri Numarası", k_from:"Başlangıç",
         k_until:"Bitiş Tarihi", k_left:"Kalan Süre",
         btn_refresh:"Keybox Yenile", btn_reload:"Yerel Verileri Yükle",
         srv_hdr:"MANUEL SUNUCU KONTROLÜ",
         srv_hint:"Asla otomatik çalışmaz. Sadece düğmeye basınca çalışır.",
-        btn_crl:"Google CRL Kontrol Et", btn_sync:"Bütünlük Eşitleme", btn_play:"Play Ayarlarını Aç",
+        btn_crl:"Google CRL Kontrol Et", btn_sync:"Bütünlük Eşitleme",
         sch_hdr:"ZAMANLAYICI VE SESSİZ SAATLER", sch_enable:"Arka Plan Bildirimleri",
         sch_enable_sub:"5 bağımsız kanal", sch_mode:"Mod",
         mode_interval:"Her X saatte", mode_exact:"Sabit saatler", sch_interval:"Aralık (s)",
@@ -583,18 +661,24 @@
         type_rkp:"RKP (Kısa Süreli)", type_static:"Statik Keybox",
         saved_ok:"Ayarlar kaydedildi.", notif_sent:"Test bildirimi gönderildi!",
         api_suffix:"API", api_zero:"0 API",
-        run_fetch:"keybox_fetch.sh çalıştırılıyor...", reloading:"Yeniden yükleniyor...", crl_query:"Root shell ile Google CRL sorgulanıyor...", crl_err:"CRL hatası: ", crl_revoked:"İPTAL EDİLDİ! Seri Google CRL listesinde:", crl_clean:"TEMİZ (İptal edilmemiş)", crl_checked:"Kontrol edilen seri: ", sync_start:"Play Store / GMS senkronizasyonu gönderiliyor...", sync_done:"Sunucu senkronizasyon yayını gönderildi."
+        run_fetch:"keybox_fetch.sh çalıştırılıyor...", reloading:"Yeniden yükleniyor...",
+        crl_query:"Root shell ile Google CRL sorgulanıyor...", crl_err:"CRL hatası: ",
+        crl_no_serial:"Seri numarası bulunamadı.",
+        crl_revoked:"İPTAL EDİLDİ! Seri Google CRL listesinde:",
+        crl_clean:"TEMİZ (İptal edilmemiş)", crl_unchecked:"Kontrol edilmedi",
+        crl_checked:"Kontrol edilen seriler: ",
+        sync_start:"Play Store / GMS senkronizasyonu gönderiliyor...", sync_done:"Sunucu senkronizasyon yayını gönderildi."
       },
       ar: {
         title:"مراقب RKP و Keybox", integrity_hdr:"السلامة و PLAY PROTECT", local_mode:"محلي",
         tab_status:"الحالة", tab_server:"الخادم", tab_schedule:"الجدولة",
-        cert_info:"معلومات الشهادة و KEYBOX", k_status:"الحالة", k_vendor:"الشركة المصنعة",
+        cert_info:"معلومات الشهادة و KEYBOX", k_status:"الحالة", k_crl:"حالة CRL", k_vendor:"الشركة المصنعة",
         k_type:"النوع", k_source:"المصدر / الوحدة", k_serial:"الرقم التسلسلي", k_from:"صالح من",
         k_until:"ينتهي في", k_left:"الوقت المتبقي",
         btn_refresh:"تحديث Keybox", btn_reload:"إعادة تحميل البيانات",
         srv_hdr:"فحوصات الخادم اليدوية",
         srv_hint:"لا يعمل تلقائياً أبداً. يتم الإرسال عند الضغط فقط.",
-        btn_crl:"فحص إلغاء Google CRL", btn_sync:"مزامنة سلامة الخادم", btn_play:"فتح إعدادات Play Store",
+        btn_crl:"فحص إلغاء Google CRL", btn_sync:"مزامنة سلامة الخادم",
         sch_hdr:"الجدولة وساعات الهدوء", sch_enable:"تفعيل تنبيهات الخلفية",
         sch_enable_sub:"5 قنوات إشعارات مستقلة", sch_mode:"الوضع",
         mode_interval:"كل X ساعات", mode_exact:"ساعات محددة", sch_interval:"الفاصل (س)",
@@ -604,18 +688,24 @@
         type_rkp:"RKP (قصير الأمد)", type_static:"Keybox ثابت",
         saved_ok:"تم حفظ الإعدادات.", notif_sent:"تم إرسال الإشعار التجريبي!",
         api_suffix:"API", api_zero:"0 API",
-        run_fetch:"جارٍ تشغيل keybox_fetch.sh...", reloading:"جارٍ إعادة التحميل...", crl_query:"جارٍ فحص Google CRL عبر root shell...", crl_err:"خطأ في CRL: ", crl_revoked:"ملغى! الرقم التسلسلي موجود في Google CRL:", crl_clean:"سليم (غير ملغى)", crl_checked:"الرقم المفحوص: ", sync_start:"جارٍ إرسال مزامنة Play Store / GMS...", sync_done:"تم إرسال بث المزامنة."
+        run_fetch:"جارٍ تشغيل keybox_fetch.sh...", reloading:"جارٍ إعادة التحميل...",
+        crl_query:"جارٍ فحص Google CRL عبر root shell...", crl_err:"خطأ في CRL: ",
+        crl_no_serial:"لم يتم العثور على الرقم التسلسلي.",
+        crl_revoked:"ملغى! الرقم التسلسلي موجود في Google CRL:",
+        crl_clean:"سليم (غير ملغى)", crl_unchecked:"لم يتم الفحص",
+        crl_checked:"الأرقام المفحوصة: ",
+        sync_start:"جارٍ إرسال مزامنة Play Store / GMS...", sync_done:"تم إرسال بث المزامنة."
       },
       hi: {
         title:"RKP & Keybox Monitor", integrity_hdr:"इंटीग्रिटी और PLAY PROTECT", local_mode:"लोकल",
         tab_status:"स्थिति", tab_server:"सर्वर", tab_schedule:"शेड्यूलर",
-        cert_info:"सर्टिफिकेट और KEYBOX जानकारी", k_status:"स्थिति", k_vendor:"निर्माता",
+        cert_info:"सर्टिफिकेट और KEYBOX जानकारी", k_status:"स्थिति", k_crl:"CRL स्थिति", k_vendor:"निर्माता",
         k_type:"प्रकार", k_source:"स्रोत / मॉड्यूल", k_serial:"सीरियल नंबर", k_from:"वैध प्रारंभ",
         k_until:"समाप्ति तिथि", k_left:"शेष समय",
         btn_refresh:"Keybox अपडेट करें", btn_reload:"डेटा रीलोड करें",
         srv_hdr:"मैनुअल सर्वर जांच",
         srv_hint:"कभी भी अपने आप नहीं चलता। केवल बटन दबाने पर।",
-        btn_crl:"Google CRL जांचें", btn_sync:"सर्वर इंटीग्रिटी सिंक", btn_play:"Play सेटिंग्स खोलें",
+        btn_crl:"Google CRL जांचें", btn_sync:"सर्वर इंटीग्रिटी सिंक",
         sch_hdr:"शेड्यूलर और शांत समय", sch_enable:"बैकग्राउंड अलर्ट चालू करें",
         sch_enable_sub:"5 स्वतंत्र सूचना चैनल", sch_mode:"मोड",
         mode_interval:"हर X घंटे", mode_exact:"निश्चित समय", sch_interval:"अंतराल (घं)",
@@ -625,18 +715,24 @@
         type_rkp:"RKP (अल्पकालिक)", type_static:"स्टैटिक Keybox",
         saved_ok:"सेटिंग्स सहेजी गईं।", notif_sent:"टेस्ट सूचना भेजी गई!",
         api_suffix:"API", api_zero:"0 API",
-        run_fetch:"keybox_fetch.sh चल रहा है...", reloading:"रीलोड हो रहा है...", crl_query:"root shell से Google CRL जाँचा जा रहा है...", crl_err:"CRL त्रुटि: ", crl_revoked:"रद्द! सीरियल Google CRL में मिला:", crl_clean:"सुरक्षित (रद्द नहीं)", crl_checked:"जाँचा गया सीरियल: ", sync_start:"Play Store / GMS सिंक भेजा जा रहा है...", sync_done:"सर्वर सिंक ब्रॉडकास्ट भेजा गया।"
+        run_fetch:"keybox_fetch.sh चल रहा है...", reloading:"रीलोड हो रहा है...",
+        crl_query:"root shell से Google CRL जाँचा जा रहा है...", crl_err:"CRL त्रुटि: ",
+        crl_no_serial:"सीरियल नंबर नहीं मिला।",
+        crl_revoked:"रद्द! सीरियल Google CRL में मिला:",
+        crl_clean:"सुरक्षित (रद्द नहीं)", crl_unchecked:"जाँचा नहीं गया",
+        crl_checked:"जाँचे गए सीरियल: ",
+        sync_start:"Play Store / GMS सिंक भेजा जा रहा है...", sync_done:"सर्वर सिंक ब्रॉडकास्ट भेजा गया।"
       },
       id: {
         title:"RKP & Keybox Monitor", integrity_hdr:"INTEGRITAS & PLAY PROTECT", local_mode:"LOKAL",
         tab_status:"Status", tab_server:"Server", tab_schedule:"Penjadwal",
-        cert_info:"INFO SERTIFIKAT & KEYBOX", k_status:"Status", k_vendor:"Vendor / Penerbit",
+        cert_info:"INFO SERTIFIKAT & KEYBOX", k_status:"Status", k_crl:"Status CRL", k_vendor:"Vendor / Penerbit",
         k_type:"Tipe", k_source:"Sumber / Modul", k_serial:"Nomor Seri", k_from:"Berlaku Dari",
         k_until:"Kedaluwarsa", k_left:"Sisa Waktu",
         btn_refresh:"Segarkan Keybox", btn_reload:"Muat Ulang Data",
         srv_hdr:"CEK SERVER MANUAL",
         srv_hint:"Tidak pernah berjalan otomatis. Hanya saat tombol ditekan.",
-        btn_crl:"Cek Pencabutan Google CRL", btn_sync:"Sinkronisasi Integritas", btn_play:"Buka Pengaturan Play",
+        btn_crl:"Cek Pencabutan Google CRL", btn_sync:"Sinkronisasi Integritas",
         sch_hdr:"PENJADWAL & JAM TENANG", sch_enable:"Aktifkan Notifikasi Latar",
         sch_enable_sub:"5 saluran notifikasi terpisah", sch_mode:"Mode",
         mode_interval:"Setiap X jam", mode_exact:"Jam tetap", sch_interval:"Interval (j)",
@@ -646,18 +742,24 @@
         type_rkp:"RKP (Jangka Pendek)", type_static:"Keybox Statis",
         saved_ok:"Pengaturan disimpan.", notif_sent:"Notifikasi tes dikirim!",
         api_suffix:"API", api_zero:"0 API",
-        run_fetch:"Menjalankan keybox_fetch.sh...", reloading:"Memuat ulang...", crl_query:"Memeriksa Google CRL melalui root shell...", crl_err:"Kesalahan CRL: ", crl_revoked:"DICABUT! Seri ditemukan di Google CRL:", crl_clean:"BERSIH (Tidak dicabut)", crl_checked:"Seri yang diperiksa: ", sync_start:"Mengirim broadcast sinkronisasi GMS...", sync_done:"Broadcast sinkronisasi terkirim."
+        run_fetch:"Menjalankan keybox_fetch.sh...", reloading:"Memuat ulang...",
+        crl_query:"Memeriksa Google CRL melalui root shell...", crl_err:"Kesalahan CRL: ",
+        crl_no_serial:"Nomor seri tidak ditemukan.",
+        crl_revoked:"DICABUT! Seri ditemukan di Google CRL:",
+        crl_clean:"BERSIH (Tidak dicabut)", crl_unchecked:"Belum diperiksa",
+        crl_checked:"Seri yang diperiksa: ",
+        sync_start:"Mengirim broadcast sinkronisasi GMS...", sync_done:"Broadcast sinkronisasi terkirim."
       },
       ja: {
         title:"RKP & Keybox Monitor", integrity_hdr:"整合性と PLAY PROTECT", local_mode:"ローカル",
         tab_status:"状態", tab_server:"サーバー", tab_schedule:"スケジュール",
-        cert_info:"証明書と KEYBOX 情報", k_status:"状態", k_vendor:"ベンダー / 発行元",
+        cert_info:"証明書と KEYBOX 情報", k_status:"状態", k_crl:"CRL 状態", k_vendor:"ベンダー / 発行元",
         k_type:"種類", k_source:"ソース / モジュール", k_serial:"シリアル番号", k_from:"有効開始",
         k_until:"有効期限", k_left:"残り時間",
         btn_refresh:"Keybox を更新", btn_reload:"ローカルデータを再読込",
         srv_hdr:"手動サーバーチェック",
         srv_hint:"自動実行されません。ボタンを押した時のみ送信します。",
-        btn_crl:"Google CRL を確認", btn_sync:"整合性同期", btn_play:"Play 設定を開く",
+        btn_crl:"Google CRL を確認", btn_sync:"整合性同期",
         sch_hdr:"スケジュールとおやすみモード", sch_enable:"バックグラウンド通知",
         sch_enable_sub:"5つの独立通知チャンネル", sch_mode:"モード",
         mode_interval:"X時間ごと", mode_exact:"指定時刻", sch_interval:"間隔 (時間)",
@@ -667,18 +769,24 @@
         type_rkp:"RKP (短期)", type_static:"静的 Keybox",
         saved_ok:"設定を保存しました。", notif_sent:"テスト通知を送信しました！",
         api_suffix:"API", api_zero:"0 API",
-        run_fetch:"keybox_fetch.sh を実行中...", reloading:"再読み込み中...", crl_query:"root shell 経由で Google CRL を照会中...", crl_err:"CRL エラー: ", crl_revoked:"失効済み！Google CRL に一致:", crl_clean:"正常 (未失効)", crl_checked:"確認したシリアル: ", sync_start:"Play ストア / GMS 同期を送信中...", sync_done:"サーバー同期ブロードキャストを送信しました。"
+        run_fetch:"keybox_fetch.sh を実行中...", reloading:"再読み込み中...",
+        crl_query:"root shell 経由で Google CRL を照会中...", crl_err:"CRL エラー: ",
+        crl_no_serial:"シリアル番号が見つかりません。",
+        crl_revoked:"失効済み！Google CRL に一致:",
+        crl_clean:"正常 (未失効)", crl_unchecked:"未確認",
+        crl_checked:"確認したシリアル: ",
+        sync_start:"Play ストア / GMS 同期を送信中...", sync_done:"サーバー同期ブロードキャストを送信しました。"
       },
       ko: {
         title:"RKP & Keybox Monitor", integrity_hdr:"무결성 및 PLAY PROTECT", local_mode:"로컬",
         tab_status:"상태", tab_server:"서버", tab_schedule:"스케줄러",
-        cert_info:"인증서 및 KEYBOX 정보", k_status:"상태", k_vendor:"제조사 / 발급자",
+        cert_info:"인증서 및 KEYBOX 정보", k_status:"상태", k_crl:"CRL 상태", k_vendor:"제조사 / 발급자",
         k_type:"유형", k_source:"소스 / 모듈", k_serial:"일련번호", k_from:"유효 시작",
         k_until:"만료일", k_left:"남은 시간",
         btn_refresh:"Keybox 새로고침", btn_reload:"로컬 데이터 다시 로드",
         srv_hdr:"수동 서버 검사",
         srv_hint:"자동 실행되지 않습니다. 버튼을 누를 때만 요청합니다.",
-        btn_crl:"Google CRL 확인", btn_sync:"서버 무결성 동기화", btn_play:"Play 설정 열기",
+        btn_crl:"Google CRL 확인", btn_sync:"서버 무결성 동기화",
         sch_hdr:"스케줄러 및 방해금지", sch_enable:"백그라운드 알림 켜기",
         sch_enable_sub:"5개 독립 알림 채널", sch_mode:"모드",
         mode_interval:"X시간마다", mode_exact:"지정 시간", sch_interval:"간격 (시간)",
@@ -688,18 +796,24 @@
         type_rkp:"RKP (단기)", type_static:"정적 Keybox",
         saved_ok:"설정이 저장되었습니다.", notif_sent:"테스트 알림이 전송되었습니다!",
         api_suffix:"API", api_zero:"0 API",
-        run_fetch:"keybox_fetch.sh 실행 중...", reloading:"다시 불러오는 중...", crl_query:"root shell로 Google CRL 조회 중...", crl_err:"CRL 오류: ", crl_revoked:"폐기됨! Google CRL에서 발견:", crl_clean:"정상 (미폐기)", crl_checked:"확인한 일련번호: ", sync_start:"Play 스토어 / GMS 동기화 전송 중...", sync_done:"서버 동기화 브로드캐스트 전송됨."
+        run_fetch:"keybox_fetch.sh 실행 중...", reloading:"다시 불러오는 중...",
+        crl_query:"root shell로 Google CRL 조회 중...", crl_err:"CRL 오류: ",
+        crl_no_serial:"일련번호를 찾을 수 없습니다.",
+        crl_revoked:"폐기됨! Google CRL에서 발견:",
+        crl_clean:"정상 (미폐기)", crl_unchecked:"확인되지 않음",
+        crl_checked:"확인한 일련번호: ",
+        sync_start:"Play 스토어 / GMS 동기화 전송 중...", sync_done:"서버 동기화 브로드캐스트 전송됨."
       },
       zh: {
         title:"RKP & Keybox 监控", integrity_hdr:"完整性与 PLAY PROTECT", local_mode:"本地",
         tab_status:"状态", tab_server:"服务器", tab_schedule:"计划任务",
-        cert_info:"证书与 KEYBOX 信息", k_status:"状态", k_vendor:"厂商 / 颁发者",
+        cert_info:"证书与 KEYBOX 信息", k_status:"状态", k_crl:"CRL 状态", k_vendor:"厂商 / 颁发者",
         k_type:"类型", k_source:"来源 / 模块", k_serial:"序列号", k_from:"生效时间",
         k_until:"过期时间", k_left:"剩余时间",
         btn_refresh:"刷新 Keybox", btn_reload:"重新加载本地数据",
         srv_hdr:"手动服务器检查",
         srv_hint:"从不自动运行，仅在点击按钮时发送网络请求。",
-        btn_crl:"检查 Google CRL 吊销", btn_sync:"服务器完整性同步", btn_play:"打开 Play 商店设置",
+        btn_crl:"检查 Google CRL 吊销", btn_sync:"服务器完整性同步",
         sch_hdr:"计划任务与勿扰时段", sch_enable:"启用后台通知",
         sch_enable_sub:"5 个独立通知渠道", sch_mode:"检查模式",
         mode_interval:"每隔 X 小时", mode_exact:"固定时间", sch_interval:"间隔 (小时)",
@@ -709,12 +823,19 @@
         type_rkp:"RKP (短期)", type_static:"静态 Keybox",
         saved_ok:"设置已保存。", notif_sent:"已触发测试通知！",
         api_suffix:"API", api_zero:"0 API",
-        run_fetch:"正在运行 keybox_fetch.sh...", reloading:"正在重新加载...", crl_query:"正在通过 root shell 查询 Google CRL...", crl_err:"CRL 错误：", crl_revoked:"已吊销！在 Google CRL 中找到序列号：", crl_clean:"正常（未吊销）", crl_checked:"已检查序列号：", sync_start:"正在发送 Play 商店 / GMS 同步广播...", sync_done:"服务器同步广播已发送。"
+        run_fetch:"正在运行 keybox_fetch.sh...", reloading:"正在重新加载...",
+        crl_query:"正在通过 root shell 查询 Google CRL...", crl_err:"CRL 错误：",
+        crl_no_serial:"未找到序列号。",
+        crl_revoked:"已吊销！在 Google CRL 中找到序列号：",
+        crl_clean:"正常（未吊销）", crl_unchecked:"未检查",
+        crl_checked:"已检查序列号：",
+        sync_start:"正在发送 Play 商店 / GMS 同步广播...", sync_done:"服务器同步广播已发送。"
       }
     };
 
     var curLang = "en";
     var curSerial = "";
+    var allSerials = [];
 
     function getEl(id) { return document.getElementById(id); }
 
@@ -735,6 +856,43 @@
         b.textContent = apiCount + " " + L.api_suffix;
         b.className = "api-badge active";
       }
+    }
+
+    function renderCrlStatus() {
+      var L = LANGS[curLang] || LANGS.en;
+      var el = getEl("vCrl");
+      if (!el) return;
+      var saved = null;
+      try {
+        var raw = localStorage.getItem("rkp_monitor_crl");
+        if (raw) saved = JSON.parse(raw);
+      } catch (e) {}
+      if (saved && saved.serial && curSerial && saved.serial === curSerial.toLowerCase()) {
+        if (saved.status === "revoked") {
+          el.textContent = "REVOKED";
+          el.className = "kv-val fail";
+        } else if (saved.status === "clean") {
+          el.textContent = L.crl_clean;
+          el.className = "kv-val ok";
+        } else {
+          el.textContent = L.crl_unchecked;
+          el.className = "kv-val warn";
+        }
+      } else {
+        el.textContent = L.crl_unchecked;
+        el.className = "kv-val warn";
+      }
+    }
+
+    function saveCrlStatus(status, serial) {
+      try {
+        localStorage.setItem("rkp_monitor_crl", JSON.stringify({
+          status: status,
+          serial: (serial || "").toLowerCase(),
+          ts: Date.now()
+        }));
+      } catch (e) {}
+      renderCrlStatus();
     }
 
     function execCmd(cmd, cb) {
@@ -762,12 +920,12 @@
       var map = {
         t_title: L.title, t_integrity_hdr: L.integrity_hdr, t_local_mode: L.local_mode,
         t_tab_status: L.tab_status, t_tab_server: L.tab_server, t_tab_schedule: L.tab_schedule,
-        t_cert_info: L.cert_info, t_k_status: L.k_status, t_k_vendor: L.k_vendor,
+        t_cert_info: L.cert_info, t_k_status: L.k_status, t_k_crl: L.k_crl, t_k_vendor: L.k_vendor,
         t_k_type: L.k_type, t_k_source: L.k_source, t_k_serial: L.k_serial,
         t_k_from: L.k_from, t_k_until: L.k_until, t_k_left: L.k_left,
         btnRefreshKeybox: L.btn_refresh, btnReloadLocal: L.btn_reload,
         t_srv_hdr: L.srv_hdr, t_srv_hint: L.srv_hint,
-        btnCheckCRL: L.btn_crl, btnServerSync: L.btn_sync, btnOpenPlay: L.btn_play,
+        btnCheckCRL: L.btn_crl, btnServerSync: L.btn_sync,
         t_sch_hdr: L.sch_hdr, t_sch_enable: L.sch_enable, t_sch_enable_sub: L.sch_enable_sub,
         t_sch_mode: L.sch_mode, t_mode_interval: L.mode_interval, t_mode_exact: L.mode_exact,
         t_sch_interval: L.sch_interval, t_sch_hours: L.sch_hours, t_sch_quiet: L.sch_quiet,
@@ -781,6 +939,7 @@
         }
       }
       updateApiBadge();
+      renderCrlStatus();
     }
 
     function initLangs() {
@@ -933,28 +1092,46 @@
 
     function parseKeyboxXml(xml, sourcePath) {
       var L = LANGS[curLang] || LANGS.en;
+      allSerials = [];
+      curSerial = "";
       if (!xml || xml.indexOf("CERTIFICATE") === -1) {
         getEl("vStatus").textContent = L.st_missing;
         getEl("vStatus").className = "kv-val fail";
+        renderCrlStatus();
         return false;
       }
       var devMatch = xml.match(/DeviceID="([^"]+)"/);
       var devId = devMatch ? devMatch[1] : sourcePath;
       var certs = xml.match(/-----BEGIN CERTIFICATE-----[\s\S]*?-----END CERTIFICATE-----/g) || [];
       if (certs.length === 0) return false;
-      var first = certs[0].replace(/-----BEGIN CERTIFICATE-----/g, "").replace(/-----END CERTIFICATE-----/g, "").replace(/\s+/g, "");
-      var info = parsePemCert(first);
-      curSerial = info.serial;
-      getEl("vVendor").textContent = info.vendor;
+
+      var firstInfo = null;
+      for (var i = 0; i < certs.length; i++) {
+        try {
+          var b64 = certs[i].replace(/-----BEGIN CERTIFICATE-----/g, "").replace(/-----END CERTIFICATE-----/g, "").replace(/\s+/g, "");
+          var ci = parsePemCert(b64);
+          if (i === 0) firstInfo = ci;
+          if (ci.serial) {
+            var sl = ci.serial.toLowerCase();
+            if (allSerials.indexOf(sl) === -1) allSerials.push(sl);
+          }
+        } catch (e) {}
+      }
+      if (!firstInfo) return false;
+
+      curSerial = firstInfo.serial;
+      getEl("vVendor").textContent = firstInfo.vendor;
       getEl("vSource").textContent = devId;
-      getEl("vSerial").textContent = info.serial || "-";
+      getEl("vSerial").textContent = firstInfo.serial || "-";
+      renderCrlStatus();
+
       var valid = false;
-      if (info.from && info.until) {
-        getEl("vFrom").textContent = fmtUtc(info.from);
-        getEl("vUntil").textContent = fmtUtc(info.until);
-        var totalDays = (info.until.getTime() - info.from.getTime()) / 86400000;
+      if (firstInfo.from && firstInfo.until) {
+        getEl("vFrom").textContent = fmtUtc(firstInfo.from);
+        getEl("vUntil").textContent = fmtUtc(firstInfo.until);
+        var totalDays = (firstInfo.until.getTime() - firstInfo.from.getTime()) / 86400000;
         getEl("vType").textContent = (totalDays <= 45) ? L.type_rkp : L.type_static;
-        var diffMs = info.until.getTime() - Date.now();
+        var diffMs = firstInfo.until.getTime() - Date.now();
         if (diffMs <= 0) {
           getEl("vStatus").textContent = L.st_expired;
           getEl("vStatus").className = "kv-val fail";
@@ -977,8 +1154,8 @@
           }
         }
       }
-      if (info.until) {
-        var expSec = Math.floor(info.until.getTime() / 1000);
+      if (firstInfo.until) {
+        var expSec = Math.floor(firstInfo.until.getTime() / 1000);
         execCmd("mkdir -p /data/adb/rkp_monitor && echo '" + expSec + "' > /data/adb/rkp_monitor/keybox_exp", function() {});
       }
       return valid;
@@ -1068,45 +1245,61 @@
     getEl("btnReloadLocal").onclick = loadAllLocal;
 
     getEl("btnRefreshKeybox").onclick = function() {
-      var L = LANGS[curLang] || LANGS.en; setOut("statusOut", L.run_fetch);
+      var L = LANGS[curLang] || LANGS.en;
+      setOut("statusOut", L.run_fetch);
       execCmd("sh /data/adb/modules/tricky_store/keybox_fetch.sh 2>&1", function(e, out, err) {
-        var L = LANGS[curLang] || LANGS.en; setOut("statusOut", (out || err || "Done.") + NL + L.reloading);
+        var L2 = LANGS[curLang] || LANGS.en;
+        setOut("statusOut", (out || err || "Done.") + NL + L2.reloading);
         setTimeout(loadAllLocal, 800);
       });
     };
 
     getEl("btnCheckCRL").onclick = function() {
+      var L = LANGS[curLang] || LANGS.en;
+      if (!allSerials || allSerials.length === 0) {
+        setOut("serverOut", L.crl_no_serial);
+        return;
+      }
       apiCount++;
       updateApiBadge();
-      var L = LANGS[curLang] || LANGS.en; setOut("serverOut", L.crl_query);
+      setOut("serverOut", L.crl_query);
       var cmd = "if command -v curl >/dev/null 2>&1; then curl -sL --max-time 15 https://android.googleapis.com/attestation/status; else toybox wget -qO- https://android.googleapis.com/attestation/status; fi";
       execCmd(cmd, function(errno, stdout, stderr) {
+        var L2 = LANGS[curLang] || LANGS.en;
         if (!stdout || stdout.indexOf("entries") === -1) {
-          var L = LANGS[curLang] || LANGS.en; setOut("serverOut", L.crl_err + (stderr || "Empty response"));
+          setOut("serverOut", L2.crl_err + (stderr || "Empty response"));
           return;
         }
-        var s = (curSerial || "").toLowerCase();
-        var sNoZero = s.replace(/^0+/, "");
-        var revoked = (s && (stdout.toLowerCase().indexOf("\"" + s + "\"") !== -1 || stdout.toLowerCase().indexOf("\"" + sNoZero + "\"") !== -1));
-        if (revoked) setOut("serverOut", L.crl_revoked + NL + s);
-        else setOut("serverOut", L.crl_clean + NL + L.crl_checked + (s || "none"));
+        var lowerOut = stdout.toLowerCase();
+        var revokedList = [];
+        for (var i = 0; i < allSerials.length; i++) {
+          var s = allSerials[i];
+          var sNoZero = s.replace(/^0+/, "");
+          if (lowerOut.indexOf('"' + s + '"') !== -1 || (sNoZero && lowerOut.indexOf('"' + sNoZero + '"') !== -1)) {
+            revokedList.push(s);
+          }
+        }
+        if (revokedList.length > 0) {
+          saveCrlStatus("revoked", curSerial);
+          setOut("serverOut", L2.crl_revoked + NL + revokedList.join(NL));
+        } else {
+          saveCrlStatus("clean", curSerial);
+          setOut("serverOut", L2.crl_clean + NL + L2.crl_checked + allSerials.length + " (" + curSerial + ")");
+        }
       });
     };
 
     getEl("btnServerSync").onclick = function() {
       apiCount++;
       updateApiBadge();
-      var L = LANGS[curLang] || LANGS.en; setOut("serverOut", L.sync_start);
+      var L = LANGS[curLang] || LANGS.en;
+      setOut("serverOut", L.sync_start);
       var cmd = "am broadcast -a android.server.checkin.CHECKIN >/dev/null 2>&1; echo 'Server sync broadcast dispatched.'";
-      execCmd(cmd, function(e, out) {
-        var L = LANGS[curLang] || LANGS.en; setOut("serverOut", L.sync_done);
+      execCmd(cmd, function() {
+        var L2 = LANGS[curLang] || LANGS.en;
+        setOut("serverOut", L2.sync_done);
         setTimeout(loadAllLocal, 1200);
       });
-    };
-
-    getEl("btnOpenPlay").onclick = function() {
-      var cmd = "am start -n com.android.vending/com.google.android.finsky.settings.SettingsActivity >/dev/null 2>&1 || monkey -p com.android.vending -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1";
-      execCmd(cmd, function() {});
     };
 
     function safeHour(val, fallback) {
