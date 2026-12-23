@@ -43,7 +43,7 @@ jobs:
           cat << 'EOF' > mod_build/module.prop
           id=rkp_keybox_monitor
           name=RKP & Keybox Monitor
-          version=v2.0
+          version=v2.1
           versionCode=200
           author=-=Rooney=-
           description=Universal RKP & Keybox expiration monitor, vendor/type inspector, CORS-free Google CRL checker, 19-language WebUI with RTL fix, and standalone Android notification service.
