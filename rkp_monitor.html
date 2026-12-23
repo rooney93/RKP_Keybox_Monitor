@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RKP &amp; Keybox Monitor v2.2</title>
+  <title>RKP &amp; Keybox Monitor v2.1</title>
   <style>
     :root {
       --bg: #0d1117;
@@ -167,10 +167,9 @@
     <div class="header">
       <div class="title-wrap">
         <h1 class="title" id="t_title">RKP &amp; Keybox Monitor</h1>
-        <span class="ver-badge" dir="ltr">v2.2</span>
+        <span class="ver-badge" dir="ltr">v2.1</span>
       </div>
       <div class="header-right">
-        <span class="api-badge" id="apiCounter" dir="ltr">0 API</span>
         <select class="lang-select" id="langSelect" aria-label="Language"></select>
       </div>
     </div>
@@ -292,7 +291,7 @@
     </div>
 
     <div class="footer">
-      <span dir="ltr">RKP &amp; Keybox Monitor v2.2</span> &bull; <span id="t_created">created by</span> <span dir="ltr">-=Rooney=-</span>
+      <span dir="ltr">RKP &amp; Keybox Monitor v2.1</span> &bull; <span id="t_created">created by</span> <span dir="ltr">-=Rooney=-</span>
     </div>
   </div>
 
@@ -300,7 +299,6 @@
   (function() {
     var NL = String.fromCharCode(10);
     var CR = String.fromCharCode(13);
-    var apiCount = 0;
 
     var LANG_NAMES = {
       en: "English", hu: "Magyar", de: "Deutsch", fr: "Français", es: "Español",
@@ -329,7 +327,6 @@
         type_rkp:"RKP (Short-lived)", type_static:"Static Keybox",
         saved_ok:"Settings saved to /data/adb/rkp_monitor/config.sh",
         notif_sent:"Test notification triggered via background daemon!",
-        api_suffix:"LOCAL SYNC", api_zero:"LOCAL",
         run_fetch:"Running keybox_fetch.sh...", reloading:"Reloading...",
         crl_query:"Querying Google CRL via root shell (CORS-free)...",
         crl_err:"CRL fetch error: ",
@@ -360,7 +357,6 @@
         type_rkp:"RKP (Rövid lejáratú)", type_static:"Statikus Keybox",
         saved_ok:"Beállítások elmentve: /data/adb/rkp_monitor/config.sh",
         notif_sent:"Tesztértesítés elküldve a háttérfolyamatnak!",
-        api_suffix:"HELYI SYNC", api_zero:"HELYI",
         run_fetch:"keybox_fetch.sh futtatása...", reloading:"Újratöltés...",
         crl_query:"Google CRL lekérdezése root shellből (CORS-mentes)...",
         crl_err:"CRL lekérési hiba: ",
@@ -390,7 +386,6 @@
         st_valid:"Gültig", st_soon:"Läuft bald ab", st_expired:"Abgelaufen", st_missing:"Fehlt",
         type_rkp:"RKP (Kurzlebig)", type_static:"Statische Keybox",
         saved_ok:"Einstellungen gespeichert.", notif_sent:"Test-Benachrichtigung ausgelöst!",
-        api_suffix:"LOCAL SYNC", api_zero:"LOCAL",
         run_fetch:"keybox_fetch.sh wird ausgeführt...", reloading:"Wird neu geladen...",
         crl_query:"Google CRL wird über Root-Shell abgefragt...", crl_err:"CRL-Fehler: ",
         crl_no_serial:"Keine Seriennummer gefunden!",
@@ -417,7 +412,6 @@
         st_valid:"Valide", st_soon:"Expire bientôt", st_expired:"Expiré", st_missing:"Manquant",
         type_rkp:"RKP (Courte durée)", type_static:"Keybox statique",
         saved_ok:"Paramètres enregistrés.", notif_sent:"Notification test déclenchée !",
-        api_suffix:"LOCAL SYNC", api_zero:"LOCAL",
         run_fetch:"Exécution de keybox_fetch.sh...", reloading:"Rechargement...",
         crl_query:"Requête Google CRL via shell root...", crl_err:"Erreur CRL : ",
         crl_no_serial:"Aucun numéro de série trouvé !",
@@ -444,7 +438,6 @@
         st_valid:"Válido", st_soon:"Expira pronto", st_expired:"Expirado", st_missing:"Falta",
         type_rkp:"RKP (Corta duración)", type_static:"Keybox estático",
         saved_ok:"Ajustes guardados.", notif_sent:"¡Notificación de prueba enviada!",
-        api_suffix:"LOCAL SYNC", api_zero:"LOCAL",
         run_fetch:"Ejecutando keybox_fetch.sh...", reloading:"Recargando...",
         crl_query:"Consultando Google CRL mediante root shell...", crl_err:"Error de CRL: ",
         crl_no_serial:"No se encontró número de serie.",
@@ -471,7 +464,6 @@
         st_valid:"Valido", st_soon:"In scadenza", st_expired:"Scaduto", st_missing:"Mancante",
         type_rkp:"RKP (Breve durata)", type_static:"Keybox statico",
         saved_ok:"Impostazioni salvate.", notif_sent:"Notifica di prova inviata!",
-        api_suffix:"LOCAL SYNC", api_zero:"LOCAL",
         run_fetch:"Esecuzione di keybox_fetch.sh...", reloading:"Ricaricamento...",
         crl_query:"Interrogazione Google CRL da root shell...", crl_err:"Errore CRL: ",
         crl_no_serial:"Nessun seriale trovato.",
@@ -498,7 +490,6 @@
         st_valid:"Válido", st_soon:"Expirando em breve", st_expired:"Expirado", st_missing:"Ausente",
         type_rkp:"RKP (Curta duração)", type_static:"Keybox estático",
         saved_ok:"Configurações salvas.", notif_sent:"Notificação de teste disparada!",
-        api_suffix:"LOCAL SYNC", api_zero:"LOCAL",
         run_fetch:"Executando keybox_fetch.sh...", reloading:"Recarregando...",
         crl_query:"Consultando Google CRL via root shell...", crl_err:"Erro CRL: ",
         crl_no_serial:"Nenhum número de série encontrado.",
@@ -525,7 +516,6 @@
         st_valid:"Действителен", st_soon:"Скоро истечёт", st_expired:"Истёк", st_missing:"Отсутствует",
         type_rkp:"RKP (Краткосрочный)", type_static:"Статический Keybox",
         saved_ok:"Настройки сохранены.", notif_sent:"Тестовое уведомление отправлено!",
-        api_suffix:"LOCAL SYNC", api_zero:"LOCAL",
         run_fetch:"Запуск keybox_fetch.sh...", reloading:"Перезагрузка...",
         crl_query:"Запрос Google CRL через root shell...", crl_err:"Ошибка CRL: ",
         crl_no_serial:"Серийный номер не найден.",
@@ -552,7 +542,6 @@
         st_valid:"Ważny", st_soon:"Wkrótce wygasa", st_expired:"Wygasł", st_missing:"Brak",
         type_rkp:"RKP (Krótkotrwały)", type_static:"Statyczny Keybox",
         saved_ok:"Ustawienia zapisane.", notif_sent:"Wysłano powiadomienie testowe!",
-        api_suffix:"LOCAL SYNC", api_zero:"LOCAL",
         run_fetch:"Uruchamianie keybox_fetch.sh...", reloading:"Przeładowywanie...",
         crl_query:"Odpytywanie Google CRL przez root shell...", crl_err:"Błąd CRL: ",
         crl_no_serial:"Nie znaleziono numeru seryjnego.",
@@ -579,7 +568,6 @@
         st_valid:"Platný", st_soon:"Brzy vyprší", st_expired:"Vypršel", st_missing:"Chybí",
         type_rkp:"RKP (Krátkodobý)", type_static:"Statický Keybox",
         saved_ok:"Nastavení uloženo.", notif_sent:"Testovací oznámení odesláno!",
-        api_suffix:"LOCAL SYNC", api_zero:"LOCAL",
         run_fetch:"Spouštění keybox_fetch.sh...", reloading:"Načítání...",
         crl_query:"Dotazování Google CRL přes root shell...", crl_err:"Chyba CRL: ",
         crl_no_serial:"Sériové číslo nenalezeno.",
@@ -606,7 +594,6 @@
         st_valid:"Važeći", st_soon:"Uskoro ističe", st_expired:"Istekao", st_missing:"Nedostaje",
         type_rkp:"RKP (Kratkoročni)", type_static:"Statički Keybox",
         saved_ok:"Podešavanja sačuvana.", notif_sent:"Test obaveštenje poslato!",
-        api_suffix:"LOCAL SYNC", api_zero:"LOCAL",
         run_fetch:"Pokretanje keybox_fetch.sh...", reloading:"Ponovno učitavanje...",
         crl_query:"Provera Google CRL preko root shell-a...", crl_err:"CRL greška: ",
         crl_no_serial:"Serijski broj nije pronađen.",
@@ -633,7 +620,6 @@
         st_valid:"Važeći", st_soon:"Uskoro ističe", st_expired:"Istekao", st_missing:"Nedostaje",
         type_rkp:"RKP (Kratkoročni)", type_static:"Statički Keybox",
         saved_ok:"Postavke spremljene.", notif_sent:"Test obavijest poslana!",
-        api_suffix:"LOCAL SYNC", api_zero:"LOCAL",
         run_fetch:"Pokretanje keybox_fetch.sh...", reloading:"Ponovno učitavanje...",
         crl_query:"Provjera Google CRL preko root shell-a...", crl_err:"CRL greška: ",
         crl_no_serial:"Serijski broj nije pronađen.",
@@ -660,7 +646,6 @@
         st_valid:"Geçerli", st_soon:"Süresi Yaklaşıyor", st_expired:"Süresi Doldu", st_missing:"Eksik",
         type_rkp:"RKP (Kısa Süreli)", type_static:"Statik Keybox",
         saved_ok:"Ayarlar kaydedildi.", notif_sent:"Test bildirimi gönderildi!",
-        api_suffix:"LOCAL SYNC", api_zero:"LOCAL",
         run_fetch:"keybox_fetch.sh çalıştırılıyor...", reloading:"Yeniden yükleniyor...",
         crl_query:"Root shell ile Google CRL sorgulanıyor...", crl_err:"CRL hatası: ",
         crl_no_serial:"Seri numarası bulunamadı.",
@@ -687,7 +672,6 @@
         st_valid:"صالح", st_soon:"ينتهي قريباً", st_expired:"منتهي الصلاحية", st_missing:"مفقود",
         type_rkp:"RKP (قصير الأمد)", type_static:"Keybox ثابت",
         saved_ok:"تم حفظ الإعدادات.", notif_sent:"تم إرسال الإشعار التجريبي!",
-        api_suffix:"LOCAL SYNC", api_zero:"LOCAL",
         run_fetch:"جارٍ تشغيل keybox_fetch.sh...", reloading:"جارٍ إعادة التحميل...",
         crl_query:"جارٍ فحص Google CRL عبر root shell...", crl_err:"خطأ في CRL: ",
         crl_no_serial:"لم يتم العثور على الرقم التسلسلي.",
@@ -714,7 +698,6 @@
         st_valid:"वैध", st_soon:"जल्द समाप्त", st_expired:"समाप्त", st_missing:"गायब",
         type_rkp:"RKP (अल्पकालिक)", type_static:"स्टैटिक Keybox",
         saved_ok:"सेटिंग्स सहेजी गईं।", notif_sent:"टेस्ट सूचना भेजी गई!",
-        api_suffix:"LOCAL SYNC", api_zero:"LOCAL",
         run_fetch:"keybox_fetch.sh चल रहा है...", reloading:"रीलोड हो रहा है...",
         crl_query:"root shell से Google CRL जाँचा जा रहा है...", crl_err:"CRL त्रुटि: ",
         crl_no_serial:"सीरियल नंबर नहीं मिला।",
@@ -741,7 +724,6 @@
         st_valid:"Valid", st_soon:"Segera Habis", st_expired:"Kedaluwarsa", st_missing:"Hilang",
         type_rkp:"RKP (Jangka Pendek)", type_static:"Keybox Statis",
         saved_ok:"Pengaturan disimpan.", notif_sent:"Notifikasi tes dikirim!",
-        api_suffix:"LOCAL SYNC", api_zero:"LOCAL",
         run_fetch:"Menjalankan keybox_fetch.sh...", reloading:"Memuat ulang...",
         crl_query:"Memeriksa Google CRL melalui root shell...", crl_err:"Kesalahan CRL: ",
         crl_no_serial:"Nomor seri tidak ditemukan.",
@@ -768,7 +750,6 @@
         st_valid:"有効", st_soon:"まもなく期限切れ", st_expired:"期限切れ", st_missing:"なし",
         type_rkp:"RKP (短期)", type_static:"静的 Keybox",
         saved_ok:"設定を保存しました。", notif_sent:"テスト通知を送信しました！",
-        api_suffix:"LOCAL SYNC", api_zero:"LOCAL",
         run_fetch:"keybox_fetch.sh を実行中...", reloading:"再読み込み中...",
         crl_query:"root shell 経由で Google CRL を照会中...", crl_err:"CRL エラー: ",
         crl_no_serial:"シリアル番号が見つかりません。",
@@ -795,7 +776,6 @@
         st_valid:"유효", st_soon:"만료 임박", st_expired:"만료됨", st_missing:"없음",
         type_rkp:"RKP (단기)", type_static:"정적 Keybox",
         saved_ok:"설정이 저장되었습니다.", notif_sent:"테스트 알림이 전송되었습니다!",
-        api_suffix:"LOCAL SYNC", api_zero:"LOCAL",
         run_fetch:"keybox_fetch.sh 실행 중...", reloading:"다시 불러오는 중...",
         crl_query:"root shell로 Google CRL 조회 중...", crl_err:"CRL 오류: ",
         crl_no_serial:"일련번호를 찾을 수 없습니다.",
@@ -822,7 +802,6 @@
         st_valid:"有效", st_soon:"即将过期", st_expired:"已过期", st_missing:"缺失",
         type_rkp:"RKP (短期)", type_static:"静态 Keybox",
         saved_ok:"设置已保存。", notif_sent:"已触发测试通知！",
-        api_suffix:"LOCAL SYNC", api_zero:"LOCAL",
         run_fetch:"正在运行 keybox_fetch.sh...", reloading:"正在重新加载...",
         crl_query:"正在通过 root shell 查询 Google CRL...", crl_err:"CRL 错误：",
         crl_no_serial:"未找到序列号。",
@@ -846,17 +825,7 @@
       el.className = "output-box show";
     }
 
-    function updateApiBadge() {
-      var b = getEl("apiCounter");
-      var L = LANGS[curLang] || LANGS.en;
-      if (apiCount === 0) {
-        b.textContent = L.api_zero;
-        b.className = "api-badge";
-      } else {
-        b.textContent = L.api_suffix + " " + apiCount;
-        b.className = "api-badge active";
-      }
-    }
+    function updateApiBadge() {}
 
     function renderCrlStatus() {
       var L = LANGS[curLang] || LANGS.en;
@@ -1288,7 +1257,6 @@
     };
 
     getEl("btnServerSync").onclick = function() {
-      apiCount++;
       updateApiBadge();
       var L = LANGS[curLang] || LANGS.en;
       setOut("serverOut", L.sync_start);
