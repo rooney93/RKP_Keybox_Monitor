@@ -215,6 +215,7 @@
           <div class="kv-row"><span class="kv-key" id="t_k_crl">CRL Status</span><span class="kv-val" id="vCrl">-</span></div>
           <div class="kv-row"><span class="kv-key" id="t_k_vendor">Vendor / Issuer</span><span class="kv-val" id="vVendor">-</span></div>
           <div class="kv-row"><span class="kv-key" id="t_k_type">Type</span><span class="kv-val" id="vType">-</span></div>
+          <div class="kv-row"><span class="kv-key" id="t_k_engine">Engine</span><span class="kv-val" id="vEngine">-</span></div>
           <div class="kv-row"><span class="kv-key" id="t_k_source">Source / Module</span><span class="kv-val" id="vSource">-</span></div>
           <div class="kv-row"><span class="kv-key" id="t_k_serial">Serial Number</span><span class="kv-val" id="vSerial" dir="ltr">-</span></div>
           <div class="kv-row"><span class="kv-key" id="t_k_from">Valid From</span><span class="kv-val" id="vFrom" dir="ltr">-</span></div>
@@ -312,7 +313,7 @@
         title:"RKP & Keybox Monitor", integrity_hdr:"INTEGRITY & PLAY PROTECT", local_mode:"LOCAL",
         tab_status:"Status", tab_server:"Server", tab_schedule:"Scheduler",
         cert_info:"CERTIFICATE & KEYBOX INFO", k_status:"Status", k_crl:"CRL Status", k_vendor:"Vendor / Issuer",
-        k_type:"Type", k_source:"Source / Module", k_serial:"Serial Number", k_from:"Valid From",
+        k_type:"Type", k_engine:"Engine", k_source:"Source / Module", k_serial:"Serial Number", k_from:"Valid From",
         k_until:"Expires On", k_left:"Time Remaining",
         btn_refresh:"Refresh Keybox (keybox_fetch.sh)", btn_reload:"Reload Local Data",
         srv_hdr:"MANUAL SERVER CHECKS",
@@ -342,7 +343,7 @@
         title:"RKP & Keybox Monitor", integrity_hdr:"INTEGRITÁS ÉS PLAY PROTECT", local_mode:"HELYI",
         tab_status:"Állapot", tab_server:"Szerver", tab_schedule:"Ütemező",
         cert_info:"TANÚSÍTVÁNY ÉS KEYBOX ADATOK", k_status:"Állapot", k_crl:"CRL állapot", k_vendor:"Gyártó / Kiállító",
-        k_type:"Típus", k_source:"Forrás / Modul", k_serial:"Sorozatszám", k_from:"Érvényes ettől",
+        k_type:"Típus", k_engine:"Motortípus", k_source:"Forrás / Modul", k_serial:"Sorozatszám", k_from:"Érvényes ettől",
         k_until:"Lejárat ideje", k_left:"Hátralévő idő",
         btn_refresh:"Keybox frissítése (keybox_fetch.sh)", btn_reload:"Helyi adatok újratöltése",
         srv_hdr:"KÉZI SZERVER ELLENŐRZÉS",
@@ -398,7 +399,7 @@
         title:"RKP & Keybox Monitor", integrity_hdr:"INTÉGRITÉ & PLAY PROTECT", local_mode:"LOCAL",
         tab_status:"Statut", tab_server:"Serveur", tab_schedule:"Planificateur",
         cert_info:"INFOS CERTIFICAT & KEYBOX", k_status:"Statut", k_crl:"Statut CRL", k_vendor:"Fabricant / Émetteur",
-        k_type:"Type", k_source:"Source / Module", k_serial:"Numéro de série", k_from:"Valide depuis",
+        k_type:"Type", k_engine:"Engine", k_source:"Source / Module", k_serial:"Numéro de série", k_from:"Valide depuis",
         k_until:"Expire le", k_left:"Temps restant",
         btn_refresh:"Actualiser Keybox", btn_reload:"Recharger les données",
         srv_hdr:"VÉRIFICATIONS SERVEUR",
@@ -890,7 +891,7 @@
         t_title: L.title, t_integrity_hdr: L.integrity_hdr, t_local_mode: L.local_mode,
         t_tab_status: L.tab_status, t_tab_server: L.tab_server, t_tab_schedule: L.tab_schedule,
         t_cert_info: L.cert_info, t_k_status: L.k_status, t_k_crl: L.k_crl, t_k_vendor: L.k_vendor,
-        t_k_type: L.k_type, t_k_source: L.k_source, t_k_serial: L.k_serial,
+        t_k_type: L.k_type, t_k_engine: L.k_engine || "Engine", t_k_source: L.k_source, t_k_serial: L.k_serial,
         t_k_from: L.k_from, t_k_until: L.k_until, t_k_left: L.k_left,
         btnRefreshKeybox: L.btn_refresh, btnReloadLocal: L.btn_reload,
         t_srv_hdr: L.srv_hdr, t_srv_hint: L.srv_hint,
@@ -1049,13 +1050,15 @@
       }
       var vendor = "Unknown";
       var low = ascii.toLowerCase();
-      if (low.indexOf("xiaomi") !== -1) vendor = "Xiaomi";
+      if (low.indexOf("xiaomi") !== -1 || low.indexOf("redmi") !== -1 || low.indexOf("poco") !== -1) vendor = "Xiaomi";
       else if (low.indexOf("oneplus") !== -1) vendor = "OnePlus";
       else if (low.indexOf("oppo") !== -1) vendor = "OPPO";
       else if (low.indexOf("realme") !== -1) vendor = "Realme";
       else if (low.indexOf("google") !== -1 || low.indexOf("pixel") !== -1) vendor = "Google / Pixel";
       else if (low.indexOf("motorola") !== -1) vendor = "Motorola";
       else if (low.indexOf("samsung") !== -1) vendor = "Samsung";
+      else if (low.indexOf("nothing") !== -1) vendor = "Nothing";
+      else if (low.indexOf("sony") !== -1) vendor = "Sony";
       return { serial: serial, from: times[0] || null, until: times[1] || null, vendor: vendor };
     }
 
@@ -1099,7 +1102,8 @@
         getEl("vFrom").textContent = fmtUtc(firstInfo.from);
         getEl("vUntil").textContent = fmtUtc(firstInfo.until);
         var totalDays = (firstInfo.until.getTime() - firstInfo.from.getTime()) / 86400000;
-        getEl("vType").textContent = (totalDays <= 45) ? L.type_rkp : L.type_static;
+        var isRkp = (certs.length >= 4) || (totalDays <= 45);
+        getEl("vType").textContent = isRkp ? L.type_rkp : L.type_static;
         var diffMs = firstInfo.until.getTime() - Date.now();
         if (diffMs <= 0) {
           getEl("vStatus").textContent = L.st_expired;
@@ -1132,21 +1136,39 @@
 
     function loadAllLocal() {
       var cmd = [
-        "HAS_KB=0; KB_PATH=''",
-        "for p in /data/adb/tricky_store/keybox.xml /data/adb/tee_simulator/keybox.xml; do",
-        "  if [ -s \"$p\" ]; then HAS_KB=1; KB_PATH=\"$p\"; break; fi",
-        "done",
+        "ENGINE='tricky_store'; KB_PATH=''",
+        "if [ -d /data/adb/modules/teesim ] && [ ! -f /data/adb/modules/teesim/disable ]; then",
+        "  TK=$(grep -o '\"/[^\"]*\.xml\"' /data/adb/teesim/config.json 2>/dev/null | tr -d '\"' | head -1)",
+        "  for p in \"$TK\" /data/adb/teesim/keybox.xml /data/adb/tee_simulator/keybox.xml; do",
+        "    if [ -n \"$p\" ] && [ -s \"$p\" ]; then KB_PATH=\"$p\"; ENGINE='teesim'; break; fi",
+        "  done",
+        "fi",
+        "if [ -z \"$KB_PATH\" ] && [ -d /data/adb/modules/tricky_store ] && [ ! -f /data/adb/modules/tricky_store/disable ]; then",
+        "  if [ -s /data/adb/tricky_store/keybox.xml ]; then KB_PATH='/data/adb/tricky_store/keybox.xml'; ENGINE='tricky_store'; fi",
+        "fi",
+        "if [ -z \"$KB_PATH\" ] && [ -d /data/adb/modules/oh_my_keymint ] && [ ! -f /data/adb/modules/oh_my_keymint/disable ]; then",
+        "  for p in /data/misc/keystore/omk/keybox.xml /data/adb/omk/keybox.xml /data/misc/keystore/omk/keybox_strongbox.xml /data/adb/omk/keybox_strongbox.xml; do",
+        "    if [ -s \"$p\" ]; then KB_PATH=\"$p\"; ENGINE='oh_my_keymint'; break; fi",
+        "  done",
+        "fi",
+        "if [ -z \"$KB_PATH\" ]; then",
+        "  for p in /data/adb/tricky_store/keybox.xml /data/adb/tee_simulator/keybox.xml /data/misc/keystore/omk/keybox.xml; do",
+        "    if [ -s \"$p\" ]; then KB_PATH=\"$p\"; break; fi",
+        "  done",
+        "fi",
+        "HAS_KB=0; [ -n \"$KB_PATH\" ] && [ -s \"$KB_PATH\" ] && HAS_KB=1",
         "HAS_PIF=0",
         "if [ -d /data/adb/modules/playintegrityfix ] || [ -d /data/adb/modules/playintegrityfork ] || [ -f /data/adb/modules/tricky_store/keybox_fetch.sh ] || [ -d /data/adb/tricky_store/alwaysstrong ] || [ -f /data/adb/tricky_store/pif.json ]; then HAS_PIF=1; fi",
         "HAS_TS=0",
-        "if [ -d /data/adb/tricky_store ] || [ -d /data/adb/modules/tee_simulator ] || [ -d /data/adb/tee_simulator ]; then HAS_TS=1; fi",
+        "if [ -d /data/adb/tricky_store ] || [ -d /data/adb/modules/tee_simulator ] || [ -d /data/adb/tee_simulator ] || [ -d /data/adb/modules/oh_my_keymint ]; then HAS_TS=1; fi",
         "CERT=unknown",
         "PX=/data/data/com.android.vending/shared_prefs/finsky.xml",
         "if [ -f \"$PX\" ]; then",
         "  if grep -qiE 'device_cert_status.*false|UNCERTIFIED' \"$PX\" 2>/dev/null; then CERT=uncertified;",
         "  elif grep -qiE 'device_cert_status.*true|CERTIFIED' \"$PX\" 2>/dev/null; then CERT=certified; fi",
         "fi",
-        "echo \"STATE:$HAS_KB:$HAS_PIF:$HAS_TS:$CERT:$KB_PATH\"",
+        "mkdir -p /data/adb/rkp_monitor && { echo \"engine=$ENGINE\"; echo \"keybox_path=$KB_PATH\"; } > /data/adb/rkp_monitor/state.$$ 2>/dev/null && chmod 600 /data/adb/rkp_monitor/state.$$ 2>/dev/null && mv -f /data/adb/rkp_monitor/state.$$ /data/adb/rkp_monitor/state 2>/dev/null || rm -f /data/adb/rkp_monitor/state.$$ 2>/dev/null",
+        "echo \"STATE:$HAS_KB:$HAS_PIF:$HAS_TS:$CERT:$KB_PATH:$ENGINE\"",
         "if [ \"$HAS_KB\" = \"1\" ]; then echo '---XML---'; cat \"$KB_PATH\"; fi",
         "echo '---CFG---'",
         "cat /data/adb/rkp_monitor/config.sh 2>/dev/null"
@@ -1170,6 +1192,8 @@
         var hasTs = sp[3] === "1";
         var certSt = sp[4] || "unknown";
         var kbPath = sp[5] || "/data/adb/tricky_store/keybox.xml";
+        var eng = sp[6] || "tricky_store";
+        if (getEl("vEngine")) getEl("vEngine").textContent = eng;
 
         var kbValid = false;
         try { kbValid = parseKeyboxXml(xmlPart, kbPath); } catch (e) {}
