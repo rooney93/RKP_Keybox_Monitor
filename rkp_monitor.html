@@ -334,7 +334,7 @@
         crl_no_serial:"No serial number found in keybox.xml! Cannot verify CRL.",
         crl_revoked:"REVOKED! Serial found in Google CRL:",
         crl_clean:"CLEAN (Not Revoked)",
-        crl_unchecked:"Not checked",
+        crl_unchecked:"Not checked", crl_expired:"Expired (skip CRL)",
         crl_checked:"Checked serials: ",
         sync_start:"Dispatching Play Store / GMS checkin broadcast...",
         sync_done:"Server sync broadcast dispatched."
@@ -364,7 +364,7 @@
         crl_no_serial:"Nem található sorozatszám a keybox.xml-ben! A CRL ellenőrzés nem végezhető el.",
         crl_revoked:"VISSZAVONVA! A sorozatszám szerepel a Google CRL listán:",
         crl_clean:"TISZTA (Nincs visszavonva)",
-        crl_unchecked:"Nincs ellenőrizve",
+        crl_unchecked:"Nincs ellenőrizve", crl_expired:"Lejárt (CRL érvénytelen)",
         crl_checked:"Ellenőrzött sorozatszámok: ",
         sync_start:"Play Áruház / GMS szinkron kérés küldése...",
         sync_done:"Szerver oldali szinkron kérés elküldve."
@@ -815,6 +815,7 @@
 
     var curLang = "en";
     var curSerial = "";
+    var curValid = false;
     var allSerials = [];
 
     function getEl(id) { return document.getElementById(id); }
@@ -828,18 +829,25 @@
 
     function updateApiBadge() {}
 
+    function getSavedCrl() {
+      try {
+        var raw = localStorage.getItem("rkp_monitor_crl");
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return null;
+    }
+
     function renderCrlStatus() {
       var L = LANGS[curLang] || LANGS.en;
       var el = getEl("vCrl");
       if (!el) return;
-      var saved = null;
-      try {
-        var raw = localStorage.getItem("rkp_monitor_crl");
-        if (raw) saved = JSON.parse(raw);
-      } catch (e) {}
+      var saved = getSavedCrl();
       if (saved && saved.serial && curSerial && saved.serial === curSerial.toLowerCase()) {
         if (saved.status === "revoked") {
           el.textContent = "REVOKED";
+          el.className = "kv-val fail";
+        } else if (!curValid) {
+          el.textContent = L.crl_expired || L.st_expired;
           el.className = "kv-val fail";
         } else if (saved.status === "clean") {
           el.textContent = L.crl_clean;
@@ -849,8 +857,8 @@
           el.className = "kv-val warn";
         }
       } else {
-        el.textContent = L.crl_unchecked;
-        el.className = "kv-val warn";
+        el.textContent = !curValid && curSerial ? (L.crl_expired || L.st_expired) : L.crl_unchecked;
+        el.className = !curValid && curSerial ? "kv-val fail" : "kv-val warn";
       }
     }
 
@@ -859,6 +867,7 @@
         localStorage.setItem("rkp_monitor_crl", JSON.stringify({
           status: status,
           serial: (serial || "").toLowerCase(),
+          valid: !!curValid,
           ts: Date.now()
         }));
       } catch (e) {}
@@ -1066,6 +1075,7 @@
       var L = LANGS[curLang] || LANGS.en;
       allSerials = [];
       curSerial = "";
+      curValid = false;
       if (!xml || xml.indexOf("CERTIFICATE") === -1) {
         getEl("vStatus").textContent = L.st_missing;
         getEl("vStatus").className = "kv-val fail";
@@ -1131,6 +1141,7 @@
         var expSec = Math.floor(firstInfo.until.getTime() / 1000);
         execCmd("mkdir -p /data/adb/rkp_monitor && echo '" + expSec + "' > /data/adb/rkp_monitor/keybox_exp", function() {});
       }
+      curValid = valid;
       return valid;
     }
 
@@ -1198,14 +1209,18 @@
         var kbValid = false;
         try { kbValid = parseKeyboxXml(xmlPart, kbPath); } catch (e) {}
 
-        getEl("dotBasic").className = "dot " + ((hasPif || hasKb) ? "ok" : "fail");
-        getEl("dotDevice").className = "dot " + ((hasPif && (hasTs || hasKb)) ? "ok" : "fail");
-        getEl("dotStrong").className = "dot " + ((hasTs && hasKb && kbValid) ? "ok" : "fail");
+        var savedCrl = getSavedCrl();
+        var crlRevoked = !!(savedCrl && savedCrl.serial && curSerial && savedCrl.serial === curSerial.toLowerCase() && savedCrl.status === "revoked");
+        var kbUsable = hasKb && kbValid && !crlRevoked;
+
+        getEl("dotBasic").className = "dot " + ((hasPif || kbUsable) ? "ok" : "fail");
+        getEl("dotDevice").className = "dot " + ((hasPif && (hasTs || kbUsable) && (!hasKb || kbUsable)) ? "ok" : "fail");
+        getEl("dotStrong").className = "dot " + ((hasTs && kbUsable) ? "ok" : "fail");
 
         var sh = getEl("shieldProtect");
-        if (certSt === "certified") sh.className = "shield ok";
-        else if (certSt === "uncertified") sh.className = "shield fail";
-        else if (hasPif && hasKb && kbValid) sh.className = "shield ok";
+        if (certSt === "certified" && (!hasKb || kbUsable)) sh.className = "shield ok";
+        else if (certSt === "uncertified" || crlRevoked) sh.className = "shield fail";
+        else if (hasPif && kbUsable) sh.className = "shield ok";
         else sh.className = "shield fail";
 
         if (cfgPart) {
