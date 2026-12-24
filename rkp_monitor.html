@@ -842,24 +842,24 @@
       var el = getEl("vCrl");
       if (!el) return;
       var saved = getSavedCrl();
-      if (saved && saved.serial && curSerial && saved.serial === curSerial.toLowerCase()) {
-        if (saved.status === "revoked") {
-          el.textContent = "REVOKED";
-          el.className = "kv-val fail";
-        } else if (!curValid) {
-          el.textContent = L.crl_expired || L.st_expired;
-          el.className = "kv-val fail";
-        } else if (saved.status === "clean") {
-          el.textContent = L.crl_clean;
-          el.className = "kv-val ok";
-        } else {
-          el.textContent = L.crl_unchecked;
-          el.className = "kv-val warn";
-        }
-      } else {
-        el.textContent = !curValid && curSerial ? (L.crl_expired || L.st_expired) : L.crl_unchecked;
-        el.className = !curValid && curSerial ? "kv-val fail" : "kv-val warn";
+      var matchesSerial = !!(saved && saved.serial && curSerial && saved.serial === curSerial.toLowerCase());
+      if (matchesSerial && saved.status === "revoked") {
+        el.textContent = "REVOKED";
+        el.className = "kv-val fail";
+        return;
       }
+      if (curSerial && !curValid) {
+        el.textContent = L.crl_expired || L.st_expired;
+        el.className = "kv-val fail";
+        return;
+      }
+      if (matchesSerial && saved.status === "clean") {
+        el.textContent = L.crl_clean;
+        el.className = "kv-val ok";
+        return;
+      }
+      el.textContent = L.crl_unchecked;
+      el.className = "kv-val warn";
     }
 
     function saveCrlStatus(status, serial) {
@@ -1105,7 +1105,6 @@
       getEl("vVendor").textContent = firstInfo.vendor;
       getEl("vSource").textContent = devId;
       getEl("vSerial").textContent = firstInfo.serial || "-";
-      renderCrlStatus();
 
       var valid = false;
       if (firstInfo.from && firstInfo.until) {
@@ -1137,11 +1136,12 @@
           }
         }
       }
+      curValid = valid;
+      renderCrlStatus();
       if (firstInfo.until) {
         var expSec = Math.floor(firstInfo.until.getTime() / 1000);
         execCmd("mkdir -p /data/adb/rkp_monitor && echo '" + expSec + "' > /data/adb/rkp_monitor/keybox_exp", function() {});
       }
-      curValid = valid;
       return valid;
     }
 
@@ -1257,7 +1257,8 @@
       setOut("statusOut", L.run_fetch);
       execCmd("sh /data/adb/modules/tricky_store/keybox_fetch.sh 2>&1", function(e, out, err) {
         var L2 = LANGS[curLang] || LANGS.en;
-        setOut("statusOut", (out || err || "Done.") + NL + L2.reloading);
+        var msg = (out || err || "Done.").trim();
+        setOut("statusOut", msg + NL + L2.reloading);
         setTimeout(loadAllLocal, 800);
       });
     };
